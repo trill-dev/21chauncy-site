@@ -1,0 +1,11 @@
+{
+  "name": "21chauncy",
+  "main": "worker.js",
+  "workers_dev": false,
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
