@@ -1,6 +1,7 @@
 // 21chauncy.com: serves the static pages, plus two small live feeds for the home page.
 //   /api/sweeping  next street cleaning dates for 21 Chauncy St, from Cambridge's ReCollect schedule
 //   /api/weather   weather for 02138, from the National Weather Service
+//   /api/snow      whether Cambridge has a snow emergency parking ban, from the city's Snow Center page
 // Both are fetched here (not in visitors' browsers) and cached, so visitors only ever talk to 21chauncy.com.
 
 const PLACE = "427C6DB0-2EAB-11E8-A4FE-E0511D231DAA"; // 21 Chauncy St, Cambridge (ReCollect place)
@@ -57,12 +58,28 @@ async function weather() {
   return { now, periods };
 }
 
+// Snow emergency: the "Parking Ban" card on cambridgema.gov/snow. It is green with "Ended ..." when there
+// is no ban; a ban counts when the card is not green or its text says it is in effect, starting or declared.
+const unescape = (t) => t.replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;|&rsquo;/g, "\u2019").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+async function snow() {
+  const r = await fetch("https://www.cambridgema.gov/snow", { headers: { "user-agent": "21chauncy.com neighbors site" }, cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!r.ok) throw new Error(`snow ${r.status}`);
+  const html = await r.text();
+  const m = /<li class="card ([^"]*)">(?:(?!<\/li>)[\s\S])*?<div class="title">\s*Parking Ban\s*<\/div>\s*<div class="status">([^<]*)<\/div>/i.exec(html);
+  if (!m) return { ban: false, status: null };
+  const color = m[1].trim().toLowerCase(), status = unescape(m[2]);
+  const over = /\b(ended|lifted|cancel+ed|no (parking )?ban|not in effect|none)\b/i.test(status);
+  const ban = !over && (color !== "green" || /effect|begin|start|declar|until|active/i.test(status));
+  return { ban, status, color };
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     try {
       if (pathname === "/api/sweeping") return json(await sweeping(), 3600);
       if (pathname === "/api/weather") return json(await weather(), 600);
+      if (pathname === "/api/snow") return json(await snow(), 300);
     } catch (err) {
       return json({ error: "unavailable" }, 60);
     }
