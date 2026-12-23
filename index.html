@@ -60,8 +60,34 @@ a { color: inherit; text-underline-offset: .2em; }
 .live .sw-main { color: var(--ink); font-weight: 600; margin-bottom: 6px; }
 .live .sw-main.alert { color: var(--red); }
 .live .sw-then { font-size: 15px; margin-bottom: 6px; }
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--red); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.term::after { content: "?"; display: inline-block; width: 15px; height: 15px; margin-left: 4px; border-radius: 50%; background: var(--red); color: #fff; font: 700 11px/15px Archivo, sans-serif; text-align: center; vertical-align: 2px; text-decoration: none; }
+.term:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sw-pop { margin: 4px 0 10px; padding: 12px 14px; border: 1.5px solid var(--ink); background: #fbf7ef; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.sw-pop strong { display: block; margin-bottom: 4px; font: 700 19px/1.15 "Archivo Narrow", sans-serif; }
+.sw-pop p { margin: 0 0 6px; color: var(--ink); font-size: 15px; }
+.sw-pop p:last-child { margin: 0; }
+.sw-pop .math { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.08em; }
+@media (prefers-reduced-motion: no-preference) { .sw-pop:not([hidden]) { animation: pop-in .18s ease-out; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } }
 .live .sw-note { font-size: 15px; }
 .live .wx-main { color: var(--ink); }
+.live .wx-date { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.brief.box { border: 2px solid var(--ink); padding: 14px 16px 16px; margin: 0 6px 26px 0; box-shadow: 6px 6px 0 var(--red); }
+.live .sw-alert { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #c9c2b8; font-size: 15px; color: var(--ink); }
+.live .sw-alert a { color: var(--red); font-weight: 600; }
+.live .sw-alert .hit { display: block; margin-bottom: 4px; font: 700 21px/1.15 "Archivo Narrow", sans-serif; color: var(--ink); }
+.live .sw-alert .hit b { color: var(--red); }
+.live .sw-alert .wink { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-left: 3px; }
+.wink .eye-open { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .live .sw-alert .wink { transform-origin: 50% 60%; animation: wink-tilt 2.4s ease-in-out infinite; }
+  .wink .eye-open { animation: eye-open 2.4s infinite; }
+  .wink .eye-wink { animation: eye-wink 2.4s infinite; }
+}
+@keyframes wink-tilt { 0%, 66% { transform: rotate(0); } 74%, 88% { transform: rotate(-14deg) translateY(-1px); } 96%, 100% { transform: rotate(0); } }
+@keyframes eye-open { 0%, 71.9% { opacity: 1; } 72%, 87.9% { opacity: 0; } 88%, 100% { opacity: 1; } }
+@keyframes eye-wink { 0%, 71.9% { opacity: 0; } 72%, 87.9% { opacity: 1; } 88%, 100% { opacity: 0; } }
 .live .wx-main .t { font: 700 40px/1 "Archivo Narrow", sans-serif; margin-right: 6px; }
 .live .wx-main .hl { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 .brief:last-child { border-bottom: 0; margin-bottom: 0; }
@@ -114,8 +140,65 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes breathe { 50% { opacity: .55; } }
 @keyframes ff { 0%, 100% { opacity: .1; } 50% { opacity: 1; } }
+.snow i.rn { width: 1.5px; height: var(--len); border-radius: 1px; background: linear-gradient(rgba(110, 140, 170, 0), rgba(110, 140, 170, .75)); animation: rain var(--d) linear var(--delay) infinite; }
+.snow i.sp.st { top: var(--y); animation: glint 1.8s ease-in-out var(--delay) infinite alternate; }
+.snow .flash { position: fixed; inset: 0; background: rgba(190, 210, 235, .5); opacity: 0; animation: flash 9s linear infinite; }
+@keyframes rain { from { transform: translate(0, 0) rotate(12deg); } to { transform: translate(-40px, 106vh) rotate(12deg); } }
+@keyframes flash { 0%, 90% { opacity: 0; } 91% { opacity: .7; } 92% { opacity: 0; } 93.5% { opacity: .45; } 95%, 100% { opacity: 0; } }
+/* Richer weather: fluffy snow, crystals, petals, leaves, star sparkles; all sway as they fall */
+.snow i.fl, .snow i.cr, .snow i.pt, .snow i.lf, .snow i.sp, .snow i.sv { animation: flutter var(--d) ease-in-out var(--delay) infinite; }
+.snow i.sp, .snow i.sv { animation: flutter var(--d) ease-in-out var(--delay) infinite, glint 1.2s ease-in-out var(--delay) infinite alternate; }
+.snow i.fl { border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fff 0 30%, #eef3f8 48%, #c9d7e4 66%, rgba(201, 215, 228, 0) 72%); filter: drop-shadow(0 1px 1.5px rgba(70, 100, 130, .35)); opacity: var(--o); }
+.snow i.fl.near { filter: blur(1.4px) drop-shadow(0 1px 2px rgba(70, 100, 130, .3)); opacity: .9; }
+.snow i.cr { border-radius: 0; background: linear-gradient(135deg, #8aa5bf, #d4e1ec 50%, #8aa5bf); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12L23.0 12.0M18.5 12.0L21.0 9.4M18.5 12.0L21.0 14.6M12 12L17.5 21.53M15.25 17.63L18.75 18.49M15.25 17.63L14.25 21.09M12 12L6.5 21.53M8.75 17.63L9.75 21.09M8.75 17.63L5.25 18.49M12 12L1.0 12.0M5.5 12.0L3.0 14.6M5.5 12.0L3.0 9.4M12 12L6.5 2.47M8.75 6.37L5.25 5.51M8.75 6.37L9.75 2.91M12 12L17.5 2.47M15.25 6.37L14.25 2.91M15.25 6.37L18.75 5.51' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12L23.0 12.0M18.5 12.0L21.0 9.4M18.5 12.0L21.0 14.6M12 12L17.5 21.53M15.25 17.63L18.75 18.49M15.25 17.63L14.25 21.09M12 12L6.5 21.53M8.75 17.63L9.75 21.09M8.75 17.63L5.25 18.49M12 12L1.0 12.0M5.5 12.0L3.0 14.6M5.5 12.0L3.0 9.4M12 12L6.5 2.47M8.75 6.37L5.25 5.51M8.75 6.37L9.75 2.91M12 12L17.5 2.47M15.25 6.37L14.25 2.91M15.25 6.37L18.75 5.51' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .95; }
+.snow i.pt { border-radius: 80% 0 70% 0; background: linear-gradient(135deg, #fde6eb, #f2a6b6 55%, #e3849b); filter: drop-shadow(0 1px 1px rgba(150, 60, 80, .25)); opacity: .95; }
+.snow i.lf { border-radius: 0; background: var(--c); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14 7 L19 5 L17 10 L23 11 L18 14 L20 19 L14 17 L12.8 21 L12.8 23.5 L11.2 23.5 L11.2 21 L10 17 L4 19 L6 14 L1 11 L7 10 L5 5 L10 7 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14 7 L19 5 L17 10 L23 11 L18 14 L20 19 L14 17 L12.8 21 L12.8 23.5 L11.2 23.5 L11.2 21 L10 17 L4 19 L6 14 L1 11 L7 10 L5 5 L10 7 Z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .95; }
+.snow i.rn { width: 2.4px; background: linear-gradient(rgba(80, 115, 150, 0), rgba(80, 115, 150, .85)); }
+@keyframes flutter {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  25% { transform: translate3d(var(--sw), 18vh, 0) rotate(calc(var(--rot) * .25)); }
+  50% { transform: translate3d(calc(var(--sw) * -1), 46vh, 0) rotate(calc(var(--rot) * .5)); }
+  75% { transform: translate3d(var(--sw), 76vh, 0) rotate(calc(var(--rot) * .75)); }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--rot)); }
+}
+.lead .snowcap { display: none; }
+[data-fx="snow"] .lead .snowcap { display: inline; }
+@media (prefers-reduced-motion: no-preference) { [data-fx="snow"] .lead .snowcap { animation: settle 2.5s ease-out both; } }
+@keyframes settle { from { opacity: 0; } }
 @keyframes fall { to { transform: translate(var(--drift), 106vh) rotate(200deg); } }
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+/* Christmas Eve and Christmas Day */
+.greet { display: none; }
+[data-xmas] .greet { display: block; margin: clamp(12px, 2vh, 22px) 0 -4px; font: 700 clamp(26px, 3.2vw, 40px)/1 "Archivo Narrow", sans-serif; letter-spacing: .01em; background: linear-gradient(100deg, #7a5512 0%, #b8862a 35%, #e9c96f 48%, #b8862a 60%, #7a5512 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+[data-xmas] .greet + .title { margin-top: 6px; }
+.lead .xmas { display: none; }
+[data-xmas] .lead .xmas { display: inline; }
+.lead .gift { cursor: pointer; }
+.lead .gift rect { pointer-events: all; }
+.lead .gift .lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.lead .gift.open .lid { transform: translate(-3px, -11px) rotate(-20deg); }
+.lead .gift:focus { outline: none; }
+.lead .gift:focus-visible > rect:first-child { stroke: var(--ink); stroke-width: 2; }
+.lead .burst { animation: burst .8s ease-out forwards; }
+.lead .gift.drop { transition: opacity .8s; }
+.lead .gift.drop.fade { opacity: 0; }
+@keyframes burst { to { transform: translate(var(--bx), var(--by)); opacity: 0; } }
+.lead .sleigh-path { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-xmas] .greet { animation: sheen 8s ease-in-out infinite; }
+  [data-xmas] .lead .sleigh-path { display: inline; }
+  .lead .sleigh { animation: fly 30s linear infinite; }
+  .lead .trail { animation: glint .6s ease-in-out infinite alternate; animation-delay: calc(var(--t) * -.15s); }
+}
+@keyframes fly {
+  0% { transform: translate(-900px, -14px) scale(1, 1); }
+  22% { transform: translate(300px, -40px) scale(1, 1); }
+  44% { transform: translate(1500px, -18px) scale(1, 1); }
+  45% { transform: translate(1500px, -18px) scale(-1, 1); }
+  72% { transform: translate(300px, -36px) scale(-1, 1); }
+  94% { transform: translate(-900px, -14px) scale(-1, 1); }
+  95%, 100% { transform: translate(-900px, -14px) scale(1, 1); }
+}
 /* Tap a window to switch its light */
 .lead svg :is(path, circle, text) { pointer-events: none; }
 .lead .win { cursor: pointer; transition: fill .2s; }
@@ -139,6 +222,11 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
   const s = m === 12 || (m === 1 && d <= 2) ? "holiday" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
   const q = new URLSearchParams(location.search).get("season");
   document.documentElement.dataset.season = all.includes(q) ? q : s;
+  // Christmas Eve and Christmas Day get the magical version. ?xmas=1 previews it.
+  if ((m === 12 && (d === 24 || d === 25)) || new URLSearchParams(location.search).get("xmas")) {
+    document.documentElement.dataset.xmas = "1";
+    document.documentElement.dataset.season = "holiday";
+  }
   const rule = new URLSearchParams(location.search).get("rule");
   document.documentElement.dataset.rule = ["brick", "iron", "oxford", "black", "gold"].includes(rule) ? rule : "brick";
   if (new URLSearchParams(location.search).get("mast") === "sign") document.documentElement.classList.add("mast-sign");
@@ -328,18 +416,51 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 <path fill="#141414" d="M772 327 l13 -11 l13 11 z M783 316 h4 v-6 h-4 z"/>
 <circle cx="785" cy="308" r="3" fill="url(#gold)"/>
 </g>
+<g class="xmas">
+<g aria-hidden="true"><path d="M40 46 Q85 68 130 46 Q175 68 220 46 Q265 68 310 46 Q355 68 400 46 Q445 68 490 46 Q535 68 580 46 Q625 68 670 46 Q715 68 760 46" fill="none" stroke="#145c3a" stroke-width="8" stroke-linecap="round"/><path d="M40 46 Q85 68 130 46 Q175 68 220 46 Q265 68 310 46 Q355 68 400 46 Q445 68 490 46 Q535 68 580 46 Q625 68 670 46 Q715 68 760 46" fill="none" stroke="#1f774c" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M40 46 Q85 68 130 46 Q175 68 220 46 Q265 68 310 46 Q355 68 400 46 Q445 68 490 46 Q535 68 580 46 Q625 68 670 46 Q715 68 760 46" fill="none" stroke="url(#gold)" stroke-width="3" stroke-dasharray="0 9" stroke-linecap="round"/><path d="M85 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="85" cy="68" r="5" fill="url(#bRed)"/><path d="M175 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="175" cy="68" r="5" fill="url(#bGold)"/><path d="M265 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="265" cy="68" r="5" fill="url(#bPearl)"/><path d="M355 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="355" cy="68" r="5" fill="url(#bEmerald)"/><path d="M445 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="445" cy="68" r="5" fill="url(#bRed)"/><path d="M535 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="535" cy="68" r="5" fill="url(#bGold)"/><path d="M625 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="625" cy="68" r="5" fill="url(#bPearl)"/><path d="M715 57 v6" stroke="#8a6416" stroke-width="1"/><circle cx="715" cy="68" r="5" fill="url(#bEmerald)"/><path d="M40 46 l-7 -4 v8 z M40 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="40" cy="46" r="2.2" fill="#a82a16"/><path d="M130 46 l-7 -4 v8 z M130 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="130" cy="46" r="2.2" fill="#a82a16"/><path d="M220 46 l-7 -4 v8 z M220 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="220" cy="46" r="2.2" fill="#a82a16"/><path d="M310 46 l-7 -4 v8 z M310 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="310" cy="46" r="2.2" fill="#a82a16"/><path d="M400 46 l-7 -4 v8 z M400 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="400" cy="46" r="2.2" fill="#a82a16"/><path d="M490 46 l-7 -4 v8 z M490 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="490" cy="46" r="2.2" fill="#a82a16"/><path d="M580 46 l-7 -4 v8 z M580 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="580" cy="46" r="2.2" fill="#a82a16"/><path d="M670 46 l-7 -4 v8 z M670 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="670" cy="46" r="2.2" fill="#a82a16"/><path d="M760 46 l-7 -4 v8 z M760 46 l7 -4 v8 z" fill="#c8361f"/><circle cx="760" cy="46" r="2.2" fill="#a82a16"/></g>
+<g aria-hidden="true"><circle cx="400" cy="414" r="14" fill="none" stroke="#145c3a" stroke-width="8"/><circle cx="400" cy="414" r="14" fill="none" stroke="#1f774c" stroke-width="3" stroke-dasharray="2 4"/><circle cx="414.0" cy="414.0" r="2.4" fill="url(#gold)"/><circle cx="411.3" cy="422.2" r="1.8" fill="#c8361f"/><circle cx="404.3" cy="427.3" r="2.4" fill="url(#gold)"/><circle cx="395.7" cy="427.3" r="1.8" fill="#c8361f"/><circle cx="388.7" cy="422.2" r="2.4" fill="url(#gold)"/><circle cx="386.0" cy="414.0" r="1.8" fill="#c8361f"/><circle cx="388.7" cy="405.8" r="2.4" fill="url(#gold)"/><circle cx="395.7" cy="400.7" r="1.8" fill="#c8361f"/><circle cx="404.3" cy="400.7" r="2.4" fill="url(#gold)"/><circle cx="411.3" cy="405.8" r="1.8" fill="#c8361f"/><path d="M400 428 l-8 -5 v9 z M400 428 l8 -5 v9 z M398 429 l-4 10 M402 429 l4 10" fill="#c8361f" stroke="#c8361f" stroke-width="2"/></g>
+<g aria-hidden="true"><g class="sleigh-path"><g class="sleigh" fill="#141414"><g transform="scale(2.2)"><circle class="trail" style="--t:1" cx="-75" cy="4" r="2.35" fill="url(#gold)"/><circle class="trail" style="--t:2" cx="-84" cy="8" r="2.1" fill="url(#gold)"/><circle class="trail" style="--t:3" cx="-93" cy="4" r="1.85" fill="url(#gold)"/><circle class="trail" style="--t:4" cx="-102" cy="8" r="1.6" fill="url(#gold)"/><circle class="trail" style="--t:5" cx="-111" cy="4" r="1.35" fill="url(#gold)"/><circle class="trail" style="--t:6" cx="-120" cy="8" r="1.1" fill="url(#gold)"/><circle class="trail" style="--t:7" cx="-129" cy="4" r="0.85" fill="url(#gold)"/>
+<path d="M-60 -2 h20 q5 0 6 -6 l2 -2 v12 h-24 q-4 0 -4 -4 z"/><circle cx="-52" cy="-11" r="3"/><path d="M-56 -2 q0 -8 4 -8 q4 0 4 8 z"/><path d="M-62 -6 q-4 -6 2 -8 q4 0 4 6 z"/>
+<path d="M-64 7 h28 q5 0 6 -4" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/><path d="M-34 -3 L-8 -1" stroke="#8a6416" stroke-width=".8" fill="none"/>
+<g transform="translate(0 0)"><ellipse cx="0" cy="0" rx="8" ry="3.4"/><path d="M5 -2 L10 -8 L14 -8 L13 -6 L10 -4.5 Z"/><path fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" d="M10.5 -8 L8 -13 M9 -11 L6 -12.5 M12.5 -8 L13.5 -13 M13.2 -11 L16 -12.5 M-5 2.5 L-8.5 7.5 M-3 2.5 L-1.5 8 M4 2.5 L2.5 8 M6 2 L9.5 6.5"/></g><g transform="translate(24 0)"><ellipse cx="0" cy="0" rx="8" ry="3.4"/><path d="M5 -2 L10 -8 L14 -8 L13 -6 L10 -4.5 Z"/><path fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" d="M10.5 -8 L8 -13 M9 -11 L6 -12.5 M12.5 -8 L13.5 -13 M13.2 -11 L16 -12.5 M-5 2.5 L-8.5 7.5 M-3 2.5 L-1.5 8 M4 2.5 L2.5 8 M6 2 L9.5 6.5"/></g></g></g></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="52" y="462" width="30" height="18" fill="url(#bRed)"/><rect x="65.0" y="462" width="4" height="18" fill="url(#gold)"/><g class="lid"><rect x="50" y="456" width="34" height="6" fill="url(#bRed)"/><rect x="65.0" y="456" width="4" height="6" fill="url(#gold)"/><path d="M67.0 456 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="86" y="456" width="24" height="24" fill="url(#gold)"/><rect x="96.0" y="456" width="4" height="24" fill="#a82a16"/><g class="lid"><rect x="84" y="450" width="28" height="6" fill="url(#gold)"/><rect x="96.0" y="450" width="4" height="6" fill="#a82a16"/><path d="M98.0 450 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#a82a16" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="114" y="468" width="34" height="12" fill="url(#bEmerald)"/><rect x="129.0" y="468" width="4" height="12" fill="url(#gold)"/><g class="lid"><rect x="112" y="462" width="38" height="6" fill="url(#bEmerald)"/><rect x="129.0" y="462" width="4" height="6" fill="url(#gold)"/><path d="M131.0 462 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="152" y="460" width="26" height="20" fill="url(#bPearl)"/><rect x="163.0" y="460" width="4" height="20" fill="#c8361f"/><g class="lid"><rect x="150" y="454" width="30" height="6" fill="url(#bPearl)"/><rect x="163.0" y="454" width="4" height="6" fill="#c8361f"/><path d="M165.0 454 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#c8361f" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="182" y="464" width="36" height="16" fill="url(#bRed)"/><rect x="198.0" y="464" width="4" height="16" fill="url(#gold)"/><g class="lid"><rect x="180" y="458" width="40" height="6" fill="url(#bRed)"/><rect x="198.0" y="458" width="4" height="6" fill="url(#gold)"/><path d="M200.0 458 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="222" y="454" width="22" height="26" fill="url(#gold)"/><rect x="231.0" y="454" width="4" height="26" fill="#a82a16"/><g class="lid"><rect x="220" y="448" width="26" height="6" fill="url(#gold)"/><rect x="231.0" y="448" width="4" height="6" fill="#a82a16"/><path d="M233.0 448 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#a82a16" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="248" y="466" width="32" height="14" fill="url(#bEmerald)"/><rect x="262.0" y="466" width="4" height="14" fill="url(#gold)"/><g class="lid"><rect x="246" y="460" width="36" height="6" fill="url(#bEmerald)"/><rect x="262.0" y="460" width="4" height="6" fill="url(#gold)"/><path d="M264.0 460 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="284" y="458" width="28" height="22" fill="url(#bRed)"/><rect x="296.0" y="458" width="4" height="22" fill="url(#gold)"/><g class="lid"><rect x="282" y="452" width="32" height="6" fill="url(#bRed)"/><rect x="296.0" y="452" width="4" height="6" fill="url(#gold)"/><path d="M298.0 452 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="316" y="468" width="38" height="12" fill="url(#bPearl)"/><rect x="333.0" y="468" width="4" height="12" fill="url(#gold)"/><g class="lid"><rect x="314" y="462" width="42" height="6" fill="url(#bPearl)"/><rect x="333.0" y="462" width="4" height="6" fill="url(#gold)"/><path d="M335.0 462 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="446" y="460" width="30" height="20" fill="url(#gold)"/><rect x="459.0" y="460" width="4" height="20" fill="#a82a16"/><g class="lid"><rect x="444" y="454" width="34" height="6" fill="url(#gold)"/><rect x="459.0" y="454" width="4" height="6" fill="#a82a16"/><path d="M461.0 454 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#a82a16" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="480" y="466" width="26" height="14" fill="url(#bRed)"/><rect x="491.0" y="466" width="4" height="14" fill="url(#gold)"/><g class="lid"><rect x="478" y="460" width="30" height="6" fill="url(#bRed)"/><rect x="491.0" y="460" width="4" height="6" fill="url(#gold)"/><path d="M493.0 460 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="510" y="456" width="36" height="24" fill="url(#bEmerald)"/><rect x="526.0" y="456" width="4" height="24" fill="url(#gold)"/><g class="lid"><rect x="508" y="450" width="40" height="6" fill="url(#bEmerald)"/><rect x="526.0" y="450" width="4" height="6" fill="url(#gold)"/><path d="M528.0 450 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="550" y="464" width="24" height="16" fill="url(#bPearl)"/><rect x="560.0" y="464" width="4" height="16" fill="#c8361f"/><g class="lid"><rect x="548" y="458" width="28" height="6" fill="url(#bPearl)"/><rect x="560.0" y="458" width="4" height="6" fill="#c8361f"/><path d="M562.0 458 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#c8361f" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="578" y="458" width="32" height="22" fill="url(#bRed)"/><rect x="592.0" y="458" width="4" height="22" fill="url(#gold)"/><g class="lid"><rect x="576" y="452" width="36" height="6" fill="url(#bRed)"/><rect x="592.0" y="452" width="4" height="6" fill="url(#gold)"/><path d="M594.0 452 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="614" y="468" width="28" height="12" fill="url(#gold)"/><rect x="626.0" y="468" width="4" height="12" fill="#a82a16"/><g class="lid"><rect x="612" y="462" width="32" height="6" fill="url(#gold)"/><rect x="626.0" y="462" width="4" height="6" fill="#a82a16"/><path d="M628.0 462 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="#a82a16" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="646" y="460" width="34" height="20" fill="url(#bEmerald)"/><rect x="661.0" y="460" width="4" height="20" fill="url(#gold)"/><g class="lid"><rect x="644" y="454" width="38" height="6" fill="url(#bEmerald)"/><rect x="661.0" y="454" width="4" height="6" fill="url(#gold)"/><path d="M663.0 454 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="684" y="454" width="24" height="26" fill="url(#bRed)"/><rect x="694.0" y="454" width="4" height="26" fill="url(#gold)"/><g class="lid"><rect x="682" y="448" width="28" height="6" fill="url(#bRed)"/><rect x="694.0" y="448" width="4" height="6" fill="url(#gold)"/><path d="M696.0 448 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+<g class="gift" role="button" tabindex="0" aria-label="Open a gift"><rect x="712" y="466" width="40" height="14" fill="url(#bPearl)"/><rect x="730.0" y="466" width="4" height="14" fill="url(#gold)"/><g class="lid"><rect x="710" y="460" width="44" height="6" fill="url(#bPearl)"/><rect x="730.0" y="460" width="4" height="6" fill="url(#gold)"/><path d="M732.0 460 q-9 -9 -11 -1 q4 3 11 1 q9 -9 11 -1 q-4 3 -11 1" fill="none" stroke="url(#gold)" stroke-width="2.4"/></g></g>
+</g>
+<g class="snowcap" aria-hidden="true" fill="#fff" stroke="#c3d1dd" stroke-width="1.5" stroke-linejoin="round">
+<path d="M24 41 Q40 31 56 36 Q72 33 88 35 Q104 32 120 37 Q136 31 152 36 Q168 33 184 37 Q200 33 216 35 Q232 33 248 35 Q264 31 280 35 Q296 31 312 37 Q328 33 344 35 Q360 31 376 36 Q392 31 408 35 Q424 32 440 35 Q456 32 472 35 Q488 33 504 35 Q520 32 536 37 Q552 33 568 35 Q584 33 600 36 Q616 31 632 35 Q648 32 664 35 Q680 31 696 37 Q712 32 728 35 Q744 31 760 35 Q776 33 792 36 L776 41 Z"/>
+<path d="M55 151.5 Q66 144 78 146 Q92 142 104 147 Q113 146 115 151.5 Z M145 151.5 Q156 144 168 146 Q182 142 194 147 Q203 146 205 151.5 Z M235 151.5 Q246 144 258 146 Q272 142 284 147 Q293 146 295 151.5 Z M325 151.5 Q336 144 348 146 Q362 142 374 147 Q383 146 385 151.5 Z M415 151.5 Q426 144 438 146 Q452 142 464 147 Q473 146 475 151.5 Z M505 151.5 Q516 144 528 146 Q542 142 554 147 Q563 146 565 151.5 Z M595 151.5 Q606 144 618 146 Q632 142 644 147 Q653 146 655 151.5 Z M685 151.5 Q696 144 708 146 Q722 142 734 147 Q743 146 745 151.5 Z M55 246.5 Q66 239 78 241 Q92 237 104 242 Q113 241 115 246.5 Z M145 246.5 Q156 239 168 241 Q182 237 194 242 Q203 241 205 246.5 Z M235 246.5 Q246 239 258 241 Q272 237 284 242 Q293 241 295 246.5 Z M325 246.5 Q336 239 348 241 Q362 237 374 242 Q383 241 385 246.5 Z M415 246.5 Q426 239 438 241 Q452 237 464 242 Q473 241 475 246.5 Z M505 246.5 Q516 239 528 241 Q542 237 554 242 Q563 241 565 246.5 Z M595 246.5 Q606 239 618 241 Q632 237 644 242 Q653 241 655 246.5 Z M685 246.5 Q696 239 708 241 Q722 237 734 242 Q743 241 745 246.5 Z M55 341.5 Q66 334 78 336 Q92 332 104 337 Q113 336 115 341.5 Z M145 341.5 Q156 334 168 336 Q182 332 194 337 Q203 336 205 341.5 Z M235 341.5 Q246 334 258 336 Q272 332 284 337 Q293 336 295 341.5 Z M325 341.5 Q336 334 348 336 Q362 332 374 337 Q383 336 385 341.5 Z M415 341.5 Q426 334 438 336 Q452 332 464 337 Q473 336 475 341.5 Z M505 341.5 Q516 334 528 336 Q542 332 554 337 Q563 336 565 341.5 Z M595 341.5 Q606 334 618 336 Q632 332 644 337 Q653 336 655 341.5 Z M685 341.5 Q696 334 708 336 Q722 332 734 337 Q743 336 745 341.5 Z M55 445.5 Q66 438 78 440 Q92 436 104 441 Q113 440 115 445.5 Z M145 445.5 Q156 438 168 440 Q182 436 194 441 Q203 440 205 445.5 Z M235 445.5 Q246 438 258 440 Q272 436 284 441 Q293 440 295 445.5 Z M505 445.5 Q516 438 528 440 Q542 436 554 441 Q563 440 565 445.5 Z M595 445.5 Q606 438 618 440 Q632 436 644 441 Q653 440 655 445.5 Z M685 445.5 Q696 438 708 440 Q722 436 734 441 Q743 440 745 445.5 Z"/>
+<path d="M773 325 Q779 315 785 313 Q791 315 797 325 Q785 320 773 325 Z"/>
+<path d="M-190 482 Q-172 473 -154 475 Q-136 471 -118 475 Q-100 473 -82 475 Q-64 471 -46 475 Q-28 473 -10 476 Q8 473 26 476 Q44 473 62 475 Q80 473 98 476 Q116 473 134 477 Q152 471 170 476 Q188 471 206 476 Q224 471 242 477 Q260 473 278 477 Q296 472 314 476 Q332 473 350 477 Q368 473 386 475 Q404 470 422 476 Q440 473 458 476 Q476 471 494 475 Q512 473 530 477 Q548 472 566 475 Q584 470 602 476 Q620 470 638 475 Q656 470 674 475 Q692 472 710 477 Q728 472 746 476 Q764 472 782 476 Q800 470 818 475 L800 482 Z"/>
+</g>
 </svg>
 
     <p class="hint" aria-live="polite"><span class="hint-text">Tap a window to turn on a light.</span> <button type="button" class="light-all">Light them all</button></p>
     </div>
+    <p class="greet">Merry Christmas, 21ers!</p>
     <h1 class="title">Neighbors, not strangers<span>.</span></h1>
     <p class="context">People come and go at 21 Chauncy, but whether you rent or own, stay a year or twenty, no one should live here as a stranger. This is where we learn each other&rsquo;s names, lend a hand, pass things on when we move, and make sure every voice is heard. Let&rsquo;s be neighbors the old-fashioned way, the kind who would lend you a cup of sugar. Residents and owners are all welcome.</p>
     <a class="ts-button" href="/joinwhatsapp/">Join the WhatsApp group</a>
   </div>
 
   <aside class="briefs" aria-label="Building news">
-    <div class="brief live" id="sweep" aria-live="polite"><h2>Street cleaning</h2><p class="sw-main">Checking the city schedule…</p><p class="sw-note">Move your car by 8 a.m. on cleaning day, or get a $100 ticket. Always follow posted signs.</p></div>
-    <div class="brief live" id="wx"><h2>Weather in 02138</h2><p class="wx-main">Loading…</p></div>
+    <div class="brief live box" id="sweep" aria-live="polite"><h2>Street cleaning</h2><p class="sw-main">Checking the city schedule…</p><p class="sw-note">On cleaning day, cars parked on the street must move by 8 a.m. so the sweeper can pass. Always follow posted signs.</p><p class="sw-alert"><span class="hit">A <b>$100</b> ticket is a pricey way to learn the schedule. <svg class="wink" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#f4c95d" stroke="#141414" stroke-width="1.8"/><circle cx="8.3" cy="9.6" r="1.5" fill="#141414"/><circle class="eye-open" cx="15.7" cy="9.6" r="1.5" fill="#141414"/><path class="eye-wink" d="M13.8 9.8 q2 -1.6 4 0" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/><path d="M7.2 14.2 q4.8 4.6 9.6 0" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round"/></svg></span> <a href="https://recollect.net/r/area/cambridgema/sweeping">Get the city&rsquo;s free text alert</a>.</p></div>
+    <div class="brief live" id="wx"><h2>Weather in 02138</h2><p class="wx-date"></p><p class="wx-main">Loading…</p></div>
     <div class="brief"><h2>Giving something away?</h2><p>Offer it to your neighbors first.</p></div>
     <div class="brief"><h2>Heat or pipes acting up?</h2><p>This group doesn't replace reporting repairs in AppFolio. Report it there first, then give your neighbors a heads-up.</p></div>
     <div class="brief"><h2>Lost your keys?</h2><p>Someone in the building may have found them.</p></div>
@@ -351,30 +472,62 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 <footer>An independent residents' site, not part of the condo trust, the trustees or management.</footer>
 </div>
 <script>
+// Falling effects follow the real weather in 02138 (set from the weather panel below);
+// on dry days they follow the season. Add ?wx=snow|rain|storm|stars|none to preview.
+const SEASON = document.documentElement.dataset.season;
 const GOLD = "linear-gradient(135deg, #8a6416, #f6dc8a 45%, #b8892b)", COPPER = "linear-gradient(135deg, #6e2c0c, #e0925a 45%, #b8642e)";
-const fx = {
-  holiday: { n: 60, kinds: [["sp", .35, [""], 7, 6], ["", 1, ["#b9cbd8"], 3, 4]] },
-  winter:  { n: 55, kinds: [["sv", .18, [""], 6, 5], ["", 1, ["#b9cbd8"], 3, 4]] },
-  spring:  { n: 26, kinds: [["sp", .18, [""], 6, 4], ["pt", 1, ["#f2a6b6", "#fbd3dc"], 6, 4]] },
-  summer:  { n: 16, kinds: [["sp", 1, [""], 5, 5]] },
-  autumn:  { n: 24, kinds: [["sp", .15, [""], 6, 4], ["lf", 1, ["#b8461b", "#d9822b", "#8f2a14", GOLD, COPPER], 9, 5]] },
-}[document.documentElement.dataset.season];
-if (fx && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const snow = document.createElement("div");
-  snow.className = "snow";
-  snow.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < fx.n; i++) {
+let fxMode;
+function makeFx(mode) {
+  if (mode === fxMode) return;
+  fxMode = mode;
+  document.querySelector(".snow")?.remove();
+document.documentElement.dataset.fx = mode;
+const sparkle = SEASON === "holiday" ? ["sp", 1, [""], 9, 7] : ["sv", 1, [""], 8, 6];
+const cfg = {
+  snow:    { n: 95, kinds: [["fl near", .14, [""], 13, 7], ["fl", .52, [""], 6, 7], ["cr", .2, [""], 13, 11], sparkle] },
+  rain:    { n: 90, kinds: [["rn", 1, [""], 18, 16]] },
+  storm:   { n: 120, kinds: [["rn", 1, [""], 20, 18]], flash: true },
+  magic:   { n: 64, kinds: [["sp", .62, [""], 9, 9], ["sv", 1, [""], 7, 7]] },
+  stars:   { n: 22, kinds: [["sp st", 1, [""], 8, 7]] },
+  holiday: { n: 34, kinds: [["sp", .7, [""], 9, 8], ["sv", 1, [""], 7, 6]] },
+  spring:  { n: 34, kinds: [["pt", .82, [""], 10, 7], ["sp", 1, [""], 7, 5]] },
+  summer:  { n: 20, kinds: [["sp", 1, [""], 7, 6]] },
+  autumn:  { n: 30, kinds: [["lf", .85, ["#b8461b", "#d9822b", "#8f2a14", "#c8361f", GOLD, COPPER], 15, 10], ["sp", 1, [""], 7, 5]] },
+}[mode];
+  if (!cfg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div");
+  box.className = "snow";
+  box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < cfg.n; i++) {
     const r = Math.random();
     let acc = 0;
-    const [cls, , cols, base, spread] = fx.kinds.find(k => r < (acc += k[1])) || fx.kinds.at(-1);
+    const [cls, , cols, base, spread] = cfg.kinds.find(k => r < (acc += k[1])) || cfg.kinds.at(-1);
     const f = document.createElement("i");
     if (cls) f.className = cls;
     const size = base + Math.random() * spread;
     const c = cols[Math.floor(Math.random() * cols.length)];
-    f.style.cssText = `--x:${Math.random() * 100}vw;--s:${size}px;--d:${10 + Math.random() * 10}s;--delay:${-Math.random() * 20}s;--drift:${Math.random() * 70 - 35}px;--o:${0.45 + Math.random() * 0.45};--c:${c}`;
-    snow.append(f);
+    const rain = cls === "rn";
+const tumble = /lf|pt/.test(cls), near = /near/.test(cls);
+const d = rain ? 0.55 + Math.random() * 0.45 : near ? 7 + Math.random() * 3 : 9 + Math.random() * 9;
+const delay = rain ? -Math.random() * 2 : -Math.random() * 18;
+const rot = tumble ? 360 + Math.random() * 360 : Math.random() * 220;
+f.style.cssText = `--x:${Math.random() * 100}vw;--y:${Math.random() * 55}vh;--s:${size}px;--len:${size}px;--d:${d}s;--delay:${delay}s;--drift:${Math.random() * 80 - 40}px;--sw:${12 + Math.random() * 30}px;--rot:${rot}deg;--o:${0.7 + Math.random() * 0.3};--c:${c}`;
+box.append(f);
   }
-  document.body.append(snow);
+  if (cfg.flash) { const fl = document.createElement("b"); fl.className = "flash"; box.append(fl); }
+  document.body.append(box);
+}
+function wxMode(d) {
+  const forced = new URLSearchParams(location.search).get("wx");
+  if (forced) return forced;
+  const t = ((d && d.now && d.now.sky) || (d && d.periods && d.periods[0] && d.periods[0].text) || "").toLowerCase();
+  const happening = t && !/^(slight chance|chance|isolated|scattered)/.test(t);
+  if (happening && /thunder/.test(t)) return "storm";
+  if (happening && /snow|flurr|sleet|wintry|ice pellets/.test(t)) return "snow";
+  if (happening && /rain|shower|drizzle/.test(t)) return "rain";
+  if (document.documentElement.dataset.xmas) return "magic";
+  if (d && d.now && d.now.day === false && /clear/.test(t)) return "stars";
+  return SEASON === "winter" ? "none" : SEASON;
 }
 </script>
 <script>
@@ -383,14 +536,13 @@ if (fx && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const text = document.querySelector(".hint-text");
   const all = document.querySelector(".light-all");
 const isLit = w => ["y", "r", "on-y", "on-r"].some(c => w.classList.contains(c));
-const lines = ["Hi, neighbor!", "Got something to sell?", "Off on holiday? Need a pet sitter?", "Cooked extra? Share it!", "Street cleaning day? Move your car!", ({ holiday: "Happy holidays!", winter: "Stay warm, neighbor!", spring: "Happy spring!", summer: "Enjoy the summer!", autumn: "Welcome, new neighbors!" })[document.documentElement.dataset.season], "Giving it away? Offer neighbors first", "Lost keys? Post it!", "Pipes banging? Give a heads-up", "New here? Introduce yourself"];
+const lines = ["Hi, neighbor!", "Got something to sell?", "Off on holiday? Need a pet sitter?", "Cooked extra? Share it!", "Street cleaning day? Move your car!", ({ holiday: document.documentElement.dataset.xmas ? "Merry Christmas!" : "Happy holidays!", winter: "Stay warm, neighbor!", spring: "Happy spring!", summer: "Enjoy the summer!", autumn: "Welcome, new neighbors!" })[document.documentElement.dataset.season], "Giving it away? Offer neighbors first", "Lost keys? Post it!", "Pipes banging? Give a heads-up", "New here? Introduce yourself"];
 let n = 0;
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.querySelector(".lead svg");
-const say = w => {
+const say = w => sayAt(lines[n++ % lines.length], +w.getAttribute("x") + +w.getAttribute("width") / 2, +w.getAttribute("y"));
+const sayAt = (msg, wx, wy) => {
   svg.querySelectorAll(".bubble").forEach(b => b.remove());
-  const msg = lines[n++ % lines.length];
-  const wx = +w.getAttribute("x") + +w.getAttribute("width") / 2, wy = +w.getAttribute("y");
   const width = msg.length * 8.2 + 24, h = 32;
   const x = Math.min(Math.max(wx - width / 2, -190), 790 - width), y = wy - h - 14;
   const g = document.createElementNS(NS, "g");
@@ -402,13 +554,89 @@ const say = w => {
 };
   const check = () => {
     if (wins.every(isLit)) {
-      text.textContent = "Every window is lit. Now let's get every neighbor in the group.";
+      text.textContent = document.documentElement.dataset.xmas ? "Every window is lit. Now tap a gift to open it." : "Every window is lit. Now let's get every neighbor in the group.";
       all.hidden = true;
     } else {
       text.textContent = "Tap a window to turn on a light.";
       all.hidden = false;
     }
   };
+  // Christmas: give the sleigh a strip of sky above the roof.
+  if (document.documentElement.dataset.xmas) svg.setAttribute("viewBox", "-200 -72 1000 572");
+// Christmas: the sleigh drops gifts that land on the sidewalk and can be opened.
+const giftMarkup = (x, y, w, h, fill, rib) => { const cx = x + w / 2; return `<rect x="${x}" y="${y + 6}" width="${w}" height="${h - 6}" fill="${fill}"/><rect x="${cx - 2}" y="${y + 6}" width="4" height="${h - 6}" fill="${rib}"/><g class="lid"><rect x="${x - 2}" y="${y}" width="${w + 4}" height="6" fill="${fill}"/><rect x="${cx - 2}" y="${y}" width="4" height="6" fill="${rib}"/><path d="M${cx} ${y} q-8 -8 -10 -1 q4 3 10 1 q8 -8 10 -1 q-4 3 -10 1" fill="none" stroke="${rib}" stroke-width="2.2"/></g>`; };
+const WRAPS = [["url(#bRed)", "url(#gold)"], ["url(#gold)", "#a82a16"], ["url(#bEmerald)", "url(#gold)"], ["url(#bPearl)", "#c8361f"]];
+const dropped = [];
+const toSvg = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+const dropGift = (x, y, dir) => {
+  const [fill, rib] = WRAPS[Math.floor(Math.random() * WRAPS.length)];
+  const w = 18 + Math.random() * 12, h = 16 + Math.random() * 10;
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "gift drop");
+  g.innerHTML = giftMarkup(-w / 2, -h / 2, w, h, fill, rib);
+  svg.append(g);
+  dropped.push(g);
+  if (dropped.length > 28) dropped.shift().remove();
+  let vy = 0, vx = dir * (40 + Math.random() * 40), a = 0, t0 = performance.now(), last = t0;
+  const spin = (Math.random() < .5 ? -1 : 1) * (120 + Math.random() * 160);
+  const step = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    vy += 700 * dt; x += vx * dt; y += vy * dt; a += spin * dt;
+    if (y + h / 2 < 480) { g.setAttribute("transform", `translate(${x} ${y}) rotate(${a})`); requestAnimationFrame(step); return; }
+    // Landed: sit upright on the sidewalk and become a gift you can open.
+    const lx = Math.min(Math.max(x, -180), 780) - w / 2;
+    g.removeAttribute("transform");
+    g.innerHTML = giftMarkup(lx, 480 - h, w, h, fill, rib);
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("aria-label", "Open a gift");
+    g.addEventListener("click", () => openGift(g));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(g); } });
+    setTimeout(() => { g.classList.add("fade"); setTimeout(() => g.remove(), 900); }, 10000);
+  };
+  requestAnimationFrame(step);
+};
+if (document.documentElement.dataset.xmas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const sl = svg.querySelector(".sleigh");
+  let lastX = null;
+  setInterval(() => {
+    if (document.hidden || !sl) return;
+    const r = sl.getBoundingClientRect();
+    if (!r.width) return;
+    const a = toSvg(r.left, r.bottom), b = toSvg(r.right, r.bottom);
+    const mid = (a.x + b.x) / 2, dir = lastX === null || mid >= lastX ? 1 : -1;
+    lastX = mid;
+    if (mid < -150 || mid > 760) return;
+    const sackX = dir > 0 ? a.x + (b.x - a.x) * .15 : b.x - (b.x - a.x) * .15;
+    dropGift(sackX, a.y - 10, dir);
+    if (Math.random() < .45) setTimeout(() => dropGift(sackX + (Math.random() * 30 - 15), a.y - 14, dir), 180);
+  }, 850);
+}
+  // Christmas: the windows light up one by one on their own.
+  if (document.documentElement.dataset.xmas) wins.forEach((w, i) => setTimeout(() => { if (!isLit(w)) w.classList.add(i % 3 === 0 ? "on-r" : "on-y"); check(); }, 700 + i * 110));
+  // Christmas: tap a gift to open it.
+  const GIFTS = ["A neighbor who signs for your packages", "Zero street cleaning tickets in 2027", "Someone to water your plants", "A spare cup of sugar", "Radiators that don't bang (we can dream)", "A neighbor who knows your name", "Your lost keys, found", "Leftovers, shared", "A friendly hello in the hallway", "A pet sitter one floor away"];
+  let gi = 0;
+  const openGift = g => {
+    if (g.classList.contains("open")) { g.classList.remove("open"); return; }
+    g.classList.add("open");
+    const box = g.querySelector("rect");
+    const cx = +box.getAttribute("x") + +box.getAttribute("width") / 2, top = +g.querySelector(".lid rect").getAttribute("y");
+    for (let k = 0; k < 10; k++) {
+      const c = document.createElementNS(NS, "circle");
+      const a = Math.PI + Math.random() * Math.PI, r = 18 + Math.random() * 22;
+      c.setAttribute("class", "burst"); c.setAttribute("cx", cx); c.setAttribute("cy", top); c.setAttribute("r", 1.6 + Math.random() * 1.6);
+      c.setAttribute("fill", Math.random() < .7 ? "url(#gold)" : "#fff6d6");
+      c.style.cssText = `--bx:${Math.cos(a) * r}px;--by:${Math.sin(a) * r}px`;
+      svg.append(c);
+      setTimeout(() => c.remove(), 900);
+    }
+    sayAt(GIFTS[gi++ % GIFTS.length], cx, top - 6);
+  };
+  svg.querySelectorAll(".gift").forEach(g => {
+    g.addEventListener("click", () => openGift(g));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(g); } });
+  });
   wins.forEach((w, i) => w.addEventListener("click", () => {
     if (isLit(w)) w.classList.remove("y", "r", "on-y", "on-r");
     else { w.classList.add(i % 3 === 0 ? "on-r" : "on-y"); say(w); }
@@ -425,26 +653,65 @@ const say = w => {
   const TZ = "America/New_York";
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
   const long = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  const side = { odd: "odd side (our side of the street)", even: "even side (across the street)" };
-  const main = document.querySelector("#sweep .sw-main");
-  fetch("/api/sweeping").then(r => r.json()).then(d => {
-    if (d.error) throw new Error();
-    const next = d.events.filter(e => e.day >= today);
-    if (!next.length) { main.textContent = "Street cleaning is done for the season. It resumes in April."; return; }
-    const e = next[0], days = Math.round((Date.parse(e.day) - Date.parse(today)) / 864e5);
-    if (days === 0) { main.textContent = `Today: ${side[e.side]}. Move your car by 8 a.m.`; main.classList.add("alert"); }
-    else if (days === 1) { main.textContent = `Tomorrow: ${side[e.side]}. Move your car by 8 a.m.`; main.classList.add("alert"); }
-    else main.textContent = `Next: ${long(e.day)}, ${side[e.side]}.`;
-    if (next[1]) {
-      const p = document.createElement("p");
-      p.className = "sw-then";
-      p.textContent = `Then: ${long(next[1].day)}, ${next[1].side} side.`;
-      main.after(p);
-    }
+// "even side" / "odd side" are tappable and open a small, slightly nerdy explanation.
+const POP = {
+  even: ["Even side = even house numbers",
+    "When some of us moved here, we had no idea either. Plot twist: it&rsquo;s just the side with the even house numbers. Duh.",
+    "Formally: <span class=\"math\">n</span> = 2<span class=\"math\">k</span> for some integer <span class=\"math\">k</span>, so <span class=\"math\">n</span> &equiv; 0 (mod 2). Think 2, 4, 6, 8&hellip; numbers that split a pizza fairly between two roommates. That&rsquo;s the side across from us."],
+  odd: ["Odd side = odd house numbers",
+    "Yes, we&rsquo;re the odd ones. Always have been.",
+    "Formally: <span class=\"math\">n</span> = 2<span class=\"math\">k</span> + 1. Proof that we qualify: 21 = 2 &times; 10 + 1, so 21 &equiv; 1 (mod 2). &#8718; Odd numbers always leave one slice of pizza for someone to fight over."],
+};
+const main = document.querySelector("#sweep .sw-main");
+const pop = document.createElement("div");
+pop.className = "sw-pop";
+pop.id = "sw-pop";
+pop.hidden = true;
+const terms = [];
+const closePop = () => { pop.hidden = true; terms.forEach(t => t.setAttribute("aria-expanded", "false")); };
+const term = side => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "term";
+  b.textContent = `${side} side`;
+  b.setAttribute("aria-expanded", "false");
+  b.setAttribute("aria-controls", "sw-pop");
+  b.addEventListener("click", ev => {
+    ev.stopPropagation();
+    if (!pop.hidden && pop.dataset.side === side) return closePop();
+    const [h, p1, p2] = POP[side];
+    pop.innerHTML = `<strong>${h}</strong><p>${p1}</p><p>${p2}</p>`;
+    pop.dataset.side = side;
+    pop.hidden = false;
+    terms.forEach(t => t.setAttribute("aria-expanded", String(t === b)));
+  });
+  terms.push(b);
+  return b;
+};
+document.addEventListener("click", ev => { if (!pop.hidden && !pop.contains(ev.target)) closePop(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closePop(); });
+fetch("/api/sweeping").then(r => r.json()).then(d => {
+  if (d.error) throw new Error();
+  const next = d.events.filter(e => e.day >= today);
+  if (!next.length) { main.textContent = "Street cleaning is done for the season. It resumes in April."; return; }
+  const e = next[0], days = Math.round((Date.parse(e.day) - Date.parse(today)) / 864e5);
+  if (days === 0) { main.replaceChildren("Today: cars on the ", term(e.side), " must move by 8 a.m."); main.classList.add("alert"); }
+  else if (days === 1) { main.replaceChildren("Tomorrow: cars on the ", term(e.side), " must move by 8 a.m."); main.classList.add("alert"); }
+  else main.replaceChildren(`Next: ${long(e.day)}. Cars on the `, term(e.side), " must move.");
+  let last = main;
+  if (next[1]) {
+    const p = document.createElement("p");
+    p.className = "sw-then";
+    p.append(`Then: ${long(next[1].day)}, `, term(next[1].side), ".");
+    main.after(p);
+    last = p;
+  }
+  last.after(pop);
   }).catch(() => {
     main.innerHTML = 'Schedule unavailable right now. See <a href="https://www.cambridgema.gov/StreetCleaning">cambridgema.gov/StreetCleaning</a>.';
   });
 
+document.querySelector("#wx .wx-date").textContent = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "long", month: "long", day: "numeric", year: "numeric" });
 const wx = document.querySelector("#wx .wx-main");
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; n.textContent = text; return n; };
 const load = () => fetch("/api/weather").then(r => r.json()).then(d => {
@@ -453,7 +720,8 @@ const load = () => fetch("/api/weather").then(r => r.json()).then(d => {
   if (d.now) { parts.push(el("span", "t", `${d.now.temp}°F`), document.createTextNode(d.now.sky)); }
   for (const p of d.periods) parts.push(el("span", "hl", `${p.name}: ${p.day ? "high" : "low"} ${p.temp}° · ${p.text}`));
   wx.replaceChildren(...parts);
-}).catch(() => { wx.textContent = "Weather unavailable right now."; });
+  makeFx(wxMode(d));
+}).catch(() => { wx.textContent = "Weather unavailable right now."; makeFx(wxMode(null)); });
 load();
 setInterval(load, 15 * 60 * 1000);
 })();

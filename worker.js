@@ -52,7 +52,7 @@ async function weather() {
   if (hrR.ok) {
     const t = Date.now();
     const h = (await hrR.json()).properties.periods.find((p) => Date.parse(p.startTime) <= t && t < Date.parse(p.endTime));
-    if (h) now = { temp: h.temperature, sky: sentence(h.shortForecast) };
+    if (h) now = { temp: h.temperature, sky: sentence(h.shortForecast), day: h.isDaytime };
   }
   return { now, periods };
 }
