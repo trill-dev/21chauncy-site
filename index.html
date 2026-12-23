@@ -169,8 +169,8 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
 /* Christmas Eve and Christmas Day */
 .greet { display: none; }
-[data-xmas] .greet { display: block; margin: clamp(12px, 2vh, 22px) 0 -4px; font: 700 clamp(26px, 3.2vw, 40px)/1 "Archivo Narrow", sans-serif; letter-spacing: .01em; background: linear-gradient(100deg, #7a5512 0%, #b8862a 35%, #e9c96f 48%, #b8862a 60%, #7a5512 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-[data-xmas] .greet + .title { margin-top: 6px; }
+[data-xmas][data-greet] .greet { display: block; margin: clamp(12px, 2vh, 22px) 0 -4px; font: 700 clamp(26px, 3.2vw, 40px)/1 "Archivo Narrow", sans-serif; letter-spacing: .01em; background: linear-gradient(100deg, #7a5512 0%, #b8862a 35%, #e9c96f 48%, #b8862a 60%, #7a5512 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+[data-xmas][data-greet] .greet + .title { margin-top: 6px; }
 .lead .xmas { display: none; }
 [data-xmas] .lead .xmas { display: inline; }
 .lead .gift { cursor: pointer; }
@@ -187,7 +187,7 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 @media (prefers-reduced-motion: no-preference) {
   [data-xmas] .greet { animation: sheen 8s ease-in-out infinite; }
   [data-xmas] .lead .sleigh-path { display: inline; }
-  .lead .sleigh { animation: fly 30s linear infinite; }
+  .lead .sleigh { animation: fly 30s linear -6s infinite; }
   .lead .trail { animation: glint .6s ease-in-out infinite alternate; animation-delay: calc(var(--t) * -.15s); }
 }
 @keyframes fly {
@@ -199,6 +199,42 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
   94% { transform: translate(-900px, -14px) scale(-1, 1); }
   95%, 100% { transform: translate(-900px, -14px) scale(1, 1); }
 }
+/* Night: after sunset in 02138 the page becomes a night sky. ?night=1 or ?night=0 to preview. */
+html[data-night] { --ink: #eceae4; --muted: #b7c0d3; --red: #ff6f52; background: #0b1430; }
+html[data-night] body { background: radial-gradient(120% 70% at 70% 0%, #1d2f5e 0%, #12204a 40%, #0b1430 100%) fixed; color: var(--ink); }
+html[data-night] body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .85;
+  background-image: radial-gradient(1.2px 1.2px at 8% 12%, #fff 98%, transparent), radial-gradient(1px 1px at 22% 30%, #dfe6ff 98%, transparent), radial-gradient(1.4px 1.4px at 37% 8%, #fff 98%, transparent), radial-gradient(1px 1px at 52% 22%, #fff4d6 98%, transparent), radial-gradient(1.3px 1.3px at 66% 6%, #fff 98%, transparent), radial-gradient(1px 1px at 78% 26%, #dfe6ff 98%, transparent), radial-gradient(1.5px 1.5px at 91% 14%, #fff 98%, transparent), radial-gradient(1px 1px at 14% 48%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 46% 56%, #dfe6ff 98%, transparent), radial-gradient(1px 1px at 86% 52%, #fff 98%, transparent), radial-gradient(1.1px 1.1px at 30% 78%, #fff4d6 98%, transparent), radial-gradient(1px 1px at 72% 84%, #fff 98%, transparent), radial-gradient(1.3px 1.3px at 96% 70%, #fff 98%, transparent), radial-gradient(1px 1px at 4% 88%, #dfe6ff 98%, transparent); }
+html[data-night] .page { position: relative; z-index: 1; }
+html[data-night] .place { color: #dcbd6d; }
+html[data-night] .ts-button { --ts-fill: #c8361f; }
+html[data-night] .brief { border-bottom-color: rgba(236, 234, 228, .18); }
+html[data-night] .live .sw-alert { border-top-color: rgba(236, 234, 228, .3); }
+html[data-night] .sw-pop { background: #17254f; }
+html[data-night] .lead svg [stroke="#141414"] { stroke: var(--ink); }
+html[data-night] .lead svg text[fill="#141414"] { fill: var(--ink); }
+html[data-night] .lead .lamp path[fill="#141414"] { fill: #cfd5e2; }
+html[data-night] .lead .sleigh { fill: #f1e4c0; }
+html[data-night] .lead .win:not(.y):not(.r):not(.on-y):not(.on-r) { fill: #14224a; }
+html[data-night] .lead .win.y, html[data-night] .lead .win.on-y { filter: drop-shadow(0 0 6px rgba(244, 201, 93, .75)); }
+html[data-night] .lead .win.r, html[data-night] .lead .win.on-r { filter: drop-shadow(0 0 6px rgba(255, 111, 82, .6)); }
+@media (hover: hover) { html[data-night] .lead .win:not(.y):not(.r):not(.on-y):not(.on-r):hover { fill: #22345f; } }
+html[data-night] .bubble rect, html[data-night] .bubble path { fill: #17254f; }
+html[data-night] .snow i.rn { background: linear-gradient(rgba(190, 210, 240, 0), rgba(190, 210, 240, .8)); }
+html[data-night] .snow i.fl { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5)); }
+/* Warmer night (default). ?nightstyle=cool shows the first, plain navy version for comparison. */
+html[data-night]:not([data-nightstyle="cool"]) { --red: #f0533a; background: #0c1022; }
+html[data-night]:not([data-nightstyle="cool"]) body { background: linear-gradient(180deg, #090d1f 0%, #10162f 38%, #171a33 72%, #1d1a2e 100%) fixed; }
+html[data-night]:not([data-nightstyle="cool"]) .lead svg { background: radial-gradient(62% 58% at 50% 100%, rgba(245, 176, 88, .30) 0%, rgba(232, 140, 70, .14) 40%, rgba(232, 140, 70, 0) 72%); }
+html[data-night]:not([data-nightstyle="cool"]) .lead .win:not(.y):not(.r):not(.on-y):not(.on-r) { fill: #161a33; }
+html[data-night]:not([data-nightstyle="cool"]) .sw-pop, html[data-night]:not([data-nightstyle="cool"]) .bubble rect, html[data-night]:not([data-nightstyle="cool"]) .bubble path { fill: #171c38; background: #171c38; }
+/* Day/night button */
+.look { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 600 14px/1 Archivo, sans-serif; cursor: pointer; border-radius: 999px; }
+.look svg { width: 16px; height: 16px; fill: currentColor; }
+.look .i-sun, html[data-night] .look .i-moon { display: none; }
+html[data-night] .look .i-sun { display: inline; }
+.look:hover { background: rgba(127, 127, 127, .12); }
+.look:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 820px) { .look { top: -4px; padding: 6px 8px; } .look .look-t { display: none; } }
 /* Tap a window to switch its light */
 .lead svg :is(path, circle, text) { pointer-events: none; }
 .lead .win { cursor: pointer; transition: fill .2s; }
@@ -222,11 +258,48 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
   const s = m === 12 || (m === 1 && d <= 2) ? "holiday" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
   const q = new URLSearchParams(location.search).get("season");
   document.documentElement.dataset.season = all.includes(q) ? q : s;
-  // Christmas Eve and Christmas Day get the magical version. ?xmas=1 previews it.
-  if ((m === 12 && (d === 24 || d === 25)) || new URLSearchParams(location.search).get("xmas")) {
+  // Christmas week (Dec 22 to 27) gets the magical version. ?xmas=1 previews it.
+  if ((m === 12 && d >= 22 && d <= 27) || new URLSearchParams(location.search).get("xmas")) {
     document.documentElement.dataset.xmas = "1";
     document.documentElement.dataset.season = "holiday";
   }
+  // The greeting itself only appears on Christmas Eve and Christmas Day (and in the ?xmas=1 preview).
+  if ((m === 12 && (d === 24 || d === 25)) || new URLSearchParams(location.search).get("xmas")) document.documentElement.dataset.greet = "1";
+// Night: real sunrise and sunset for Cambridge (42.37 N, 71.11 W), worked out for today, rechecked every minute.
+// ?night=1 or ?night=0 to preview.
+const nq = new URLSearchParams(location.search).get("night");
+const isNight = (now = new Date()) => {
+  const rad = Math.PI / 180, lat = 42.3736, lon = -71.1097;
+  const day = Math.floor((now - Date.UTC(now.getUTCFullYear(), 0, 0)) / 864e5);
+  const g = 2 * Math.PI / 365 * (day - 1);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl)) / rad;
+  const rise = 720 - 4 * (lon + ha) - eqt, set = 720 - 4 * (lon - ha) - eqt; // minutes after midnight UTC
+  let t = now.getUTCHours() * 60 + now.getUTCMinutes();
+  if (set > 1440 && t < set - 1440) t += 1440;
+  return t < rise || t >= set;
+};
+// A visitor can choose day or night with the button at the top. The choice lasts until the
+// next sunrise or sunset; after that the page follows the sky again.
+const nextTurn = () => { const now = Date.now(), n = isNight(); for (let m = 1; m <= 1500; m++) { const t = new Date(now + m * 60000); if (isNight(t) !== n) return t.getTime(); } return now + 864e5; };
+const lookPref = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem("look") || "null");
+    if (v && Date.now() < v.until) return v.look;
+    localStorage.removeItem("look");
+  } catch (e) {}
+  return null;
+};
+const applyNight = () => {
+  const p = nq === "1" ? "night" : nq === "0" ? "day" : lookPref();
+  if (p === "night" || (p !== "day" && isNight())) document.documentElement.dataset.night = "1"; else delete document.documentElement.dataset.night;
+  document.querySelector(".look")?.setAttribute("aria-pressed", String(!!document.documentElement.dataset.night));
+};
+applyNight();
+setInterval(applyNight, 60000);
+window.applyNight = applyNight; window.nextTurn = nextTurn; // used by the day/night button below
+  if (new URLSearchParams(location.search).get("nightstyle") === "cool") document.documentElement.dataset.nightstyle = "cool";
   const rule = new URLSearchParams(location.search).get("rule");
   document.documentElement.dataset.rule = ["brick", "iron", "oxford", "black", "gold"].includes(rule) ? rule : "brick";
   if (new URLSearchParams(location.search).get("mast") === "sign") document.documentElement.classList.add("mast-sign");
@@ -237,6 +310,7 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 <div class="page">
 
 <header class="mast">
+  <button type="button" class="look" aria-pressed="false" aria-label="Night look"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="look-t">Night</span></button>
   <p class="name">21 Chauncy St</p>
   <p class="place">Cambridge, Massachusetts</p>
 </header>
@@ -526,7 +600,7 @@ function wxMode(d) {
   if (happening && /snow|flurr|sleet|wintry|ice pellets/.test(t)) return "snow";
   if (happening && /rain|shower|drizzle/.test(t)) return "rain";
   if (document.documentElement.dataset.xmas) return "magic";
-  if (d && d.now && d.now.day === false && /clear/.test(t)) return "stars";
+  if (document.documentElement.dataset.night && /clear/.test(t)) return "stars";
   return SEASON === "winter" ? "none" : SEASON;
 }
 </script>
@@ -613,7 +687,7 @@ if (document.documentElement.dataset.xmas && !matchMedia("(prefers-reduced-motio
   }, 850);
 }
   // Christmas: the windows light up one by one on their own.
-  if (document.documentElement.dataset.xmas) wins.forEach((w, i) => setTimeout(() => { if (!isLit(w)) w.classList.add(i % 3 === 0 ? "on-r" : "on-y"); check(); }, 700 + i * 110));
+  if (document.documentElement.dataset.xmas) wins.forEach((w, i) => setTimeout(() => { if (!isLit(w)) w.classList.add(i % 3 === 0 ? "on-r" : "on-y"); check(); }, i * 40));
   // Christmas: tap a gift to open it.
   const GIFTS = ["A neighbor who signs for your packages", "Zero street cleaning tickets in 2027", "Someone to water your plants", "A spare cup of sugar", "Radiators that don't bang (we can dream)", "A neighbor who knows your name", "Your lost keys, found", "Leftovers, shared", "A friendly hello in the hallway", "A pet sitter one floor away"];
   let gi = 0;
@@ -724,6 +798,21 @@ const load = () => fetch("/api/weather").then(r => r.json()).then(d => {
 }).catch(() => { wx.textContent = "Weather unavailable right now."; makeFx(wxMode(null)); });
 load();
 setInterval(load, 15 * 60 * 1000);
+})();
+</script>
+<script>
+// Day/night button: shows what you'd switch to, and remembers the choice on this device.
+(() => {
+  const b = document.querySelector(".look"), t = b.querySelector(".look-t");
+  const label = () => { const night = !!document.documentElement.dataset.night; t.textContent = night ? "Day" : "Night"; b.setAttribute("aria-label", night ? "Switch to the day look" : "Switch to the night look"); b.setAttribute("aria-pressed", String(night)); };
+  label();
+  b.addEventListener("click", () => {
+    const next = document.documentElement.dataset.night ? "day" : "night";
+    try { localStorage.setItem("look", JSON.stringify({ look: next, until: nextTurn() })); } catch (e) {}
+    applyNight();
+    label();
+  });
+  setInterval(label, 60000);
 })();
 </script>
 </body>
