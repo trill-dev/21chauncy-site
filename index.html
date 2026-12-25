@@ -237,6 +237,10 @@ html[data-hol="hanukkah"] .lead .win.on-r { fill: #3d6fd8; }
   .lead .sway { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite alternate; animation-delay: calc(var(--t) * -.7s); }
   .lead .boom { transform-box: fill-box; transform-origin: center; animation: boom 2.8s ease-out infinite; animation-delay: calc(var(--t) * -1.1s); }
 }
+/* The Christmas tree sways like a breeze, only when it is windy in 02138 (15 mph or more) */
+.lead .tree-sway { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) { [data-wind="windy"] .lead .tree-sway { animation: tree-sway 3s ease-in-out infinite; } }
+@keyframes tree-sway { 0%, 100% { transform: rotate(-1deg) skewX(1deg); } 50% { transform: rotate(3.2deg) skewX(-2.4deg); } }
 @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes boom { 0% { transform: scale(.1); opacity: 0; } 8% { opacity: 1; } 65% { transform: scale(1); opacity: .95; } 100% { transform: scale(1.12); opacity: 0; } }
 .snow i.cf { border-radius: 1px; height: calc(var(--s) * .45); background: var(--c); animation: flutter var(--d) ease-in-out var(--delay) infinite; }
@@ -497,6 +501,7 @@ window.applyNight = applyNight; window.nextTurn = nextTurn; // used by the day/n
 <circle fill="#141414" cx="368" cy="304" r="6"/><path fill="#141414" d="M358 340 c0-15 4-22 10-22 s10 7 10 22 z"/>
 <g class="tree season s-holiday" aria-hidden="true" transform="translate(-980 0)">
 <circle class="aura" cx="880" cy="320" r="170" fill="url(#aura)"/>
+<g class="tree-sway">
 <path fill="#0c432b" d="M796 474 L880 358 L964 474 Z"/>
 <path fill="#11523a" d="M808 404 L880 288 L952 404 Z"/>
 <path fill="#166244" d="M822 334 L880 222 L938 334 Z"/>
@@ -531,6 +536,7 @@ window.applyNight = applyNight; window.nextTurn = nextTurn; // used by the day/n
 <g class="tw" style="--t:11"><circle cx="880" cy="206" r="10" fill="url(#glow)"/><circle cx="880" cy="206" r="2.4" fill="#fffaf0"/></g>
 <circle cx="880" cy="152" r="34" fill="url(#glow)" class="aura"/><g class="rays" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"><path d="M894.0 152.0 L910.0 152.0"/><path d="M892.1 159.0 L897.3 162.0"/><path d="M887.0 164.1 L895.0 178.0"/><path d="M880.0 166.0 L880.0 172.0"/><path d="M873.0 164.1 L865.0 178.0"/><path d="M867.9 159.0 L862.7 162.0"/><path d="M866.0 152.0 L850.0 152.0"/><path d="M867.9 145.0 L862.7 142.0"/><path d="M873.0 139.9 L865.0 126.0"/><path d="M880.0 138.0 L880.0 132.0"/><path d="M887.0 139.9 L895.0 126.0"/><path d="M892.1 145.0 L897.3 142.0"/></g>
 <path fill="url(#gold)" stroke="#7a5512" stroke-width=".8" d="M880 134 l5.9 12 13.2 1.9 -9.6 9.3 2.3 13.2 -11.8 -6.2 -11.8 6.2 2.3 -13.2 -9.6 -9.3 13.2 -1.9z"/>
+</g>
 <rect x="780" y="446" width="36" height="34" fill="url(#bRed)"/><path d="M798 446 v34 M780 461 h36" stroke="url(#gold)" stroke-width="4.5"/><path d="M798 446 q-11 -13 -15 -2 q6 4 15 2 q11 -13 15 -2 q-6 4 -15 2" fill="none" stroke="url(#gold)" stroke-width="3"/>
 <rect x="944" y="452" width="32" height="28" fill="url(#gold)"/><path d="M960 452 v28 M944 465 h32" stroke="#a82a16" stroke-width="4"/>
 <rect x="818" y="462" width="22" height="18" fill="url(#bEmerald)"/><path d="M829 462 v18" stroke="url(#gold)" stroke-width="3"/>
@@ -957,6 +963,9 @@ const load = () => fetch("/api/weather").then(r => r.json()).then(d => {
   if (d.now) { parts.push(el("span", "t", `${d.now.temp}°F`), document.createTextNode(d.now.sky)); }
   for (const p of d.periods) parts.push(el("span", "hl", `${p.name}: ${p.day ? "high" : "low"} ${p.temp}° · ${p.text}`));
   wx.replaceChildren(...parts);
+  // The Christmas tree sways only when it is windy: 15 mph or more. ?wind=windy|calm previews.
+  const mph = d.now?.wind ?? 0, wq = new URLSearchParams(location.search).get("wind");
+  document.documentElement.dataset.wind = /^(calm|windy)$/.test(wq || "") ? wq : mph >= 15 ? "windy" : "calm";
   makeFx(wxMode(d));
 }).catch(() => { wx.textContent = "Weather unavailable right now."; makeFx(wxMode(null)); });
 load();
