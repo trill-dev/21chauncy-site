@@ -346,7 +346,7 @@ const [yr, m, d] = ymdOf(NOW).split("-").map(Number);
   }
   // The greeting itself only appears on Christmas Eve and Christmas Day (and in the ?xmas=1 preview).
 const H = document.documentElement;
-const greet = (m === 12 && (d === 24 || d === 25)) || qs.get("xmas") ? ["Merry Christmas"] : [];
+const greet = ((m === 12 && (d === 24 || d === 25)) || qs.get("xmas")) && !qs.get("countdown") ? ["Merry Christmas"] : [];
 // Other holidays and New Year's take Christmas's place on their own dates: a greeting, their own
 // decorations and their own falling sparkle. ?hol=lny|diwali|eid|hanukkah|nowruz|newyear previews one.
 // Lunar New Year and Diwali follow published dates (through 2035). Eid and Hanukkah come from the
