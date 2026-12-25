@@ -289,6 +289,22 @@ html[data-night] .look .i-sun { display: inline; }
 }
 @keyframes wag { 0%, 60%, 100% { transform: rotate(0); } 65% { transform: rotate(-18deg); } 70% { transform: rotate(10deg); } 75% { transform: rotate(-18deg); } 80% { transform: rotate(10deg); } 86% { transform: rotate(0); } }
 @keyframes wag-fast { from { transform: rotate(-20deg); } to { transform: rotate(14deg); } }
+/* The dog turns his head to look at you */
+.lead .dog-front { opacity: 0; }
+.lead .dog-side, .lead .dog-front { transition: opacity .18s; }
+.lead .dog.looking .dog-side { opacity: 0; }
+.lead .dog.looking .dog-front { opacity: 1; }
+.lead .dog-front { transform-box: fill-box; transform-origin: 50% 90%; transition: opacity .18s, transform .35s ease-out; }
+.lead .dog.looking .dog-front { transform: rotate(var(--tilt, 0deg)); }
+.lead .dog-eyes { transition: transform .12s; }
+/* The cats wave at you */
+.lead .cat-paw { opacity: 0; transition: opacity .15s; transform-box: fill-box; transform-origin: 50% 100%; }
+.lead .cat-open { display: none; }
+.lead .cat.waving .cat-paw { opacity: 1; }
+.lead .cat.waving .cat-open { display: inline; }
+.lead .cat.waving .cat-shut { display: none; }
+@media (prefers-reduced-motion: no-preference) { .lead .cat.waving .cat-paw { animation: cat-wave .38s ease-in-out 5 alternate; } }
+@keyframes cat-wave { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
 /* Tap a window to switch its light */
 .lead svg :is(path, circle, text) { pointer-events: none; }
 .lead .win { cursor: pointer; transition: fill .2s; }
@@ -627,12 +643,23 @@ window.applyNight = applyNight; window.nextTurn = nextTurn; // used by the day/n
 <ellipse fill="#d79a3b" cx="7" cy="-1.8" rx="7.5" ry="2.6"/>
 <path fill="#e3ab4f" d="M-9 0 V-18 H-4 V0 Z M-2.5 0 V-18 H2.5 V0 Z"/>
 <path fill="#e8b45a" stroke="none" d="M-10 -26 Q-14 -18 -9 -12 Q-7 -20 -6 -26 Z"/>
+<g class="dog-side">
 <circle fill="#e3ab4f" cx="-5" cy="-43" r="9"/>
 <path fill="#e8b45a" d="M-11 -46.5 Q-22 -45.5 -23 -40.5 Q-22 -36 -11 -36.5 Z"/>
 <path fill="#b77a24" d="M-3 -49 Q5 -47 3.5 -36 Q0 -31.5 -3.5 -35 Z"/>
 <circle fill="#141414" stroke="none" cx="-22.6" cy="-41.2" r="1.9"/>
 <circle fill="#141414" stroke="none" cx="-9" cy="-46" r="1.3"/>
 <path fill="none" stroke-width="1" d="M-21 -37.6 Q-17 -36 -14 -37.3"/>
+</g>
+<g class="dog-front">
+<circle fill="#e3ab4f" cx="-4" cy="-44" r="9.5"/>
+<path fill="#b77a24" d="M-11.5 -50 Q-18.5 -48 -17 -38 Q-14.5 -35.5 -11.5 -39.5 Z"/>
+<path fill="#b77a24" d="M3.5 -50 Q10.5 -48 9 -38 Q6.5 -35.5 3.5 -39.5 Z"/>
+<ellipse fill="#f0c46e" cx="-4" cy="-39.2" rx="5.4" ry="4"/>
+<g class="dog-eyes" stroke="none"><circle fill="#141414" cx="-7.6" cy="-45.6" r="1.5"/><circle fill="#141414" cx="-0.4" cy="-45.6" r="1.5"/><circle fill="#fff" cx="-7.1" cy="-46.1" r=".5"/><circle fill="#fff" cx="0.1" cy="-46.1" r=".5"/></g>
+<ellipse fill="#141414" stroke="none" cx="-4" cy="-41.4" rx="2" ry="1.4"/>
+<path fill="none" stroke-width="1" d="M-4 -40 V-38.4 M-6.6 -37.8 Q-4 -36.2 -4 -38.4 Q-4 -36.2 -1.4 -37.8"/>
+</g>
 <g class="xmas-only" stroke="#8f2410" stroke-width=".8"><path fill="#c8361f" d="M-12 -36 Q-3 -31.5 7 -35 L7 -30.5 Q-3 -27.5 -12 -31.6 Z"/><path fill="#c8361f" d="M1 -31.5 L4 -21 L8.5 -22 L6 -32 Z"/></g>
 </g>
 </g>
@@ -644,12 +671,15 @@ window.applyNight = applyNight; window.nextTurn = nextTurn; // used by the day/n
 <path fill="none" stroke="#a8561a" stroke-width="1.4" d="M0 -14 q2 3 0 6 M5.5 -13.5 q2 3 0 6 M11 -11.5 q1.6 2.6 0 5"/>
 <path fill="#d9822b" d="M-17 -17.5 L-16 -25 L-11.5 -20.5 Z M-9.5 -20.5 L-6 -25 L-5 -17.5 Z"/>
 <circle fill="#e0913d" cx="-11" cy="-14" r="6.6"/>
-<path fill="none" stroke="#5e3d12" d="M-14.6 -14.4 q1.5 1.1 3 0 M-9.8 -14.4 q1.5 1.1 3 0"/>
+<path class="cat-shut" fill="none" stroke="#5e3d12" d="M-14.6 -14.4 q1.5 1.1 3 0 M-9.8 -14.4 q1.5 1.1 3 0"/>
+<g class="cat-open" stroke="none" fill="#3a2408"><ellipse cx="-13.1" cy="-14.6" rx="1.1" ry="1.4"/><ellipse cx="-8.3" cy="-14.6" rx="1.1" ry="1.4"/></g>
+<g class="cat-paw"><path fill="none" stroke="#7a3d10" stroke-width="4.6" stroke-linecap="round" d="M-13 -4 Q-19.5 -9 -21 -18"/><path fill="none" stroke="#d9822b" stroke-width="2.8" stroke-linecap="round" d="M-13 -4 Q-19.5 -9 -21 -18"/><circle fill="#e0913d" stroke="#7a3d10" stroke-width=".8" cx="-21.2" cy="-19.4" r="2.4"/></g>
 <g class="xmas-only" stroke="none"><path fill="#c8361f" d="M-8 -8.5 l-5 -3 v6 z M-8 -8.5 l5 -3 v6 z"/><circle fill="#a82a16" cx="-8" cy="-8.5" r="1.4"/></g>
 </g>
 </g>
 <g class="pet cat" data-pet="cat" role="button" tabindex="0" aria-label="The cat in the top window. Tap to say hi.">
 <rect class="hit" x="156" y="116" width="40" height="34"/>
+<g class="cat-paw"><path fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round" d="M189 143 Q193.5 136 194.5 129"/><circle fill="#151515" cx="194.6" cy="127.6" r="2.9"/></g>
 <g class="xmas-only"><path fill="#c8361f" d="M177 133 l-5 -3 v6 z M177 133 l5 -3 v6 z"/><circle fill="#f4c95d" cx="177" cy="133" r="1.5"/></g>
 </g>
 <g class="snowcap" aria-hidden="true" fill="#fff" stroke="#c3d1dd" stroke-width="1.5" stroke-linejoin="round">
@@ -1120,6 +1150,51 @@ const verse = [[67, 1], [76, 1], [74, 1], [72, 1], [67, 3], [67, .5], [67, .5], 
   b.addEventListener("click", () => (playing ? stop() : start()));
   document.addEventListener("visibilitychange", () => { if (ctx && playing) (document.hidden ? ctx.suspend() : ctx.resume()); });
   ui();
+})();
+</script>
+<script>
+// The golden retriever turns his head to look at you: when your pointer is over the drawing, when you tap
+// him, and now and then on his own (so phones see it too). His eyes follow the pointer.
+(() => {
+  const dog = document.querySelector(".lead .dog"), svg = dog && dog.ownerSVGElement;
+  if (!dog || !svg) return;
+  const head = dog.querySelector(".dog-front"), eyes = dog.querySelector(".dog-eyes");
+  let hovering = false, back;
+  const look = (ms) => {
+    clearTimeout(back);
+    if (!dog.classList.contains("looking")) dog.style.setProperty("--tilt", (Math.random() < .5 ? -1 : 1) * (4 + Math.random() * 6) + "deg");
+    dog.classList.add("looking");
+    if (ms) back = setTimeout(() => { if (!hovering) dog.classList.remove("looking"); }, ms);
+  };
+  svg.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    hovering = true;
+    look();
+    const r = head.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), k = Math.hypot(dx, dy) || 1;
+    eyes.setAttribute("transform", `translate(${(dx / k * .7).toFixed(2)} ${(dy / k * .6).toFixed(2)})`);
+  });
+  svg.addEventListener("pointerleave", () => { hovering = false; eyes.removeAttribute("transform"); look(700); });
+  dog.addEventListener("click", () => look(3000));
+  setInterval(() => { if (!hovering && !document.hidden && Math.random() < .5) look(2200); }, 6000);
+  setTimeout(() => look(2500), 3500);
+})();
+</script>
+<script>
+// The two cats wave at you: on their own every 8 to 14 seconds (taking turns), when your pointer comes onto the
+// drawing, and when you tap one.
+(() => {
+  const cats = [...document.querySelectorAll(".lead .cat")], svg = cats[0] && cats[0].ownerSVGElement;
+  if (!svg) return;
+  const wave = (c, delay = 0) => setTimeout(() => {
+    if (c.classList.contains("waving")) return;
+    c.classList.add("waving");
+    setTimeout(() => c.classList.remove("waving"), 2100);
+  }, delay);
+  cats.forEach(c => c.addEventListener("click", () => wave(c)));
+  let entered = 0;
+  svg.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && Date.now() - entered > 8000) { entered = Date.now(); cats.forEach((c, i) => wave(c, 300 + i * 700)); } });
+  const loop = (c, first) => setTimeout(() => { if (!document.hidden) wave(c); loop(c, 8000 + Math.random() * 6000); }, first);
+  cats.forEach((c, i) => loop(c, 2500 + i * 4000));
 })();
 </script>
 <script>
