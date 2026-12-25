@@ -186,7 +186,7 @@ footer { margin-top: clamp(28px, 4vw, 48px); padding-top: 12px; border-top: 1px 
 .lead .sleigh-path { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-greet] .greet { animation: sheen 8s ease-in-out infinite; }
-  [data-xmas] .lead .sleigh-path { display: inline; }
+  [data-sleigh] .lead .sleigh-path { display: inline; }
   .lead .sleigh { animation: fly 30s linear -6s infinite; }
   .lead .trail { animation: glint .6s ease-in-out infinite alternate; animation-delay: calc(var(--t) * -.15s); }
 }
@@ -336,17 +336,22 @@ window.SITE_NOW = NOW;
 window.SITE_OFFSET = NOW - Date.now();
 const ymdOf = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(t);
 const [yr, m, d] = ymdOf(NOW).split("-").map(Number);
-  const s = m === 12 || (m === 1 && d <= 2) ? "holiday" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
+  const hr = +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(NOW);
+  // The decorated tree (holiday season) runs Dec 1 to 6 p.m. on Dec 27, when Christmas ends; then it is winter.
+  const s = m === 12 && (d < 27 || (d === 27 && hr < 18)) && qs.get("song") !== "auld" ? "holiday" : m === 12 || m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn";
   const q = new URLSearchParams(location.search).get("season");
   document.documentElement.dataset.season = all.includes(q) ? q : s;
   // Christmas week (Dec 22 to 27) gets the magical version. ?xmas=1 previews it.
-  if ((m === 12 && d >= 22 && d <= 27) || qs.get("xmas")) {
+  // It ends at 6 p.m. on Dec 27, when the music switches to Auld Lang Syne. ?song=auld previews that evening.
+  if (((m === 12 && d >= 22 && (d < 27 || (d === 27 && hr < 18))) || qs.get("xmas")) && qs.get("song") !== "auld") {
     document.documentElement.dataset.xmas = "1";
+    // The sleigh flies (and drops gifts) only through Christmas Day.
+    if (d <= 25 || qs.get("xmas")) document.documentElement.dataset.sleigh = "1";
     document.documentElement.dataset.season = "holiday";
   }
   // The greeting itself only appears on Christmas Eve and Christmas Day (and in the ?xmas=1 preview).
 const H = document.documentElement;
-const greet = ((m === 12 && (d === 24 || d === 25)) || qs.get("xmas")) && !qs.get("countdown") ? ["Merry Christmas"] : [];
+const greet = ((m === 12 && (d === 24 || d === 25)) || qs.get("xmas")) && !qs.get("countdown") && qs.get("song") !== "auld" ? ["Merry Christmas"] : [];
 // Other holidays and New Year's take Christmas's place on their own dates: a greeting, their own
 // decorations and their own falling sparkle. ?hol=lny|diwali|eid|hanukkah|nowruz|newyear previews one.
 // Lunar New Year and Diwali follow published dates (through 2035). Eid and Hanukkah come from the
@@ -371,13 +376,16 @@ const on = {
   diwali: within(DIWALI, -1, 1),
   nowruz: (m === 3 && d >= 20) || (m === 4 && d <= 1), // Nowruz through Sizdah Bedar, the 13th day
 };
-const SAY = { newyear: "Happy New Year", hanukkah: "Happy Hanukkah", lny: "Happy Lunar New Year", eid: "Eid Mubarak", diwali: "Happy Diwali", nowruz: "Happy Nowruz" };
+const SAY = { newyear: "Happy " + (m === 12 ? yr + 1 : yr), hanukkah: "Happy Hanukkah", lny: "Happy Lunar New Year", eid: "Eid Mubarak", diwali: "Happy Diwali", nowruz: "Happy Nowruz" };
 const hol = qs.get("hol") in SAY ? [qs.get("hol")] : Object.keys(on).filter(k => on[k]);
 if (qs.get("hol") === "hanukkah") candles = Math.min(8, Math.max(1, +qs.get("candles") || 8));
 hol.forEach(k => { H.classList.add("hol-" + k); if (!(k === "newyear" && m === 12)) greet.push(SAY[k]); }); // on Dec 31 the countdown says it
 if (hol.length && !H.dataset.xmas) H.dataset.hol = hol[0];
 if (candles) H.dataset.candles = candles;
 if (greet.length) H.dataset.greet = greet.join(" and ") + ", 21ers!";
+// From 6 p.m. on Dec 27 to midnight on New Year's Eve, a send-off for the year (unless another holiday has the greeting).
+window.LAST_BITS = "To old friends, new neighbors and the last days of " + yr + "!";
+if (!greet.length && !H.dataset.xmas && ((m === 12 && (d > 27 || (d === 27 && hr >= 18))) || qs.get("song") === "auld")) { H.dataset.greet = window.LAST_BITS; H.dataset.lastbits = "1"; }
 // Late August (Aug 20 to Sep 7): move-out and move-in notes. ?move=1 previews them.
 if ((m === 8 && d >= 20) || (m === 9 && d <= 7) || qs.get("move")) H.dataset.move = "1";
 // Dec 27 until midnight on New Year's Eve: a countdown to the new year. ?countdown=10 previews the last 10 seconds.
@@ -853,7 +861,7 @@ const sayAt = (msg, wx, wy) => {
     }
   };
   // Christmas: give the sleigh a strip of sky above the roof.
-  if (document.documentElement.dataset.xmas || /hol-(eid|newyear|nowruz)/.test(document.documentElement.className)) svg.setAttribute("viewBox", "-200 -72 1000 572");
+  if (document.documentElement.dataset.sleigh || /hol-(eid|newyear|nowruz)/.test(document.documentElement.className)) svg.setAttribute("viewBox", "-200 -72 1000 572");
 // Christmas: the sleigh drops gifts that land on the sidewalk and can be opened.
 const giftMarkup = (x, y, w, h, fill, rib) => { const cx = x + w / 2; return `<rect x="${x}" y="${y + 6}" width="${w}" height="${h - 6}" fill="${fill}"/><rect x="${cx - 2}" y="${y + 6}" width="4" height="${h - 6}" fill="${rib}"/><g class="lid"><rect x="${x - 2}" y="${y}" width="${w + 4}" height="6" fill="${fill}"/><rect x="${cx - 2}" y="${y}" width="4" height="6" fill="${rib}"/><path d="M${cx} ${y} q-8 -8 -10 -1 q4 3 10 1 q8 -8 10 -1 q-4 3 -10 1" fill="none" stroke="${rib}" stroke-width="2.2"/></g>`; };
 const WRAPS = [["url(#bRed)", "url(#gold)"], ["url(#gold)", "#a82a16"], ["url(#bEmerald)", "url(#gold)"], ["url(#bPearl)", "#c8361f"]];
@@ -887,7 +895,7 @@ const dropGift = (x, y, dir) => {
   };
   requestAnimationFrame(step);
 };
-if (document.documentElement.dataset.xmas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (document.documentElement.dataset.sleigh && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const sl = svg.querySelector(".sleigh");
   let lastX = null;
   setInterval(() => {
@@ -1102,7 +1110,8 @@ setInterval(snow, 10 * 60 * 1000);
     delete H.dataset.xmas;
     H.classList.add("hol-newyear");
     H.dataset.hol = "newyear";
-    H.dataset.greet = H.dataset.greet ? "Happy New Year and " + H.dataset.greet : "Happy New Year, 21ers!";
+    H.dataset.greet = H.dataset.greet && !H.dataset.lastbits ? "Happy " + y + " and " + H.dataset.greet : "Happy " + y + ", 21ers!";
+    delete H.dataset.lastbits;
     document.querySelector(".greet").textContent = H.dataset.greet;
     document.querySelector(".lead svg")?.setAttribute("viewBox", "-200 -72 1000 572");
     document.querySelector(".light-all")?.click();
@@ -1121,12 +1130,28 @@ setInterval(snow, 10 * 60 * 1000);
 })();
 </script>
 <script>
-// Christmas week: an optional carol. The browser plays it as a soft music box (no audio file), using
-// Jingle Bells in full, verse and chorus (public domain, 1857). Off until a visitor
+// Christmas week to New Year's Day: optional music. The browser plays it as a soft music box (no audio file):
+// Jingle Bells in full (public domain, 1857) through Dec 27 at 6 p.m., then Auld Lang Syne. Off until a visitor
 // turns it on; pauses when the tab is hidden.
 (() => {
   const b = document.querySelector(".carol"), AC = window.AudioContext || window.webkitAudioContext;
-  if (!b || !document.documentElement.dataset.xmas || !AC) return;
+if (!b || !AC) return;
+// Which song, by Boston time: Jingle Bells from Dec 22 to 6 p.m. on Dec 27, then Auld Lang Syne
+// through New Year's Day. ?song=carol or ?song=auld previews one.
+const qs = new URLSearchParams(location.search);
+const songNow = () => {
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date(Date.now() + (window.SITE_OFFSET || 0))).forEach(x => p[x.type] = x.value);
+  const mo = +p.month, d = +p.day, h = +p.hour;
+  if (qs.get("song") === "auld") return "auld";
+  if (qs.get("song") === "carol" || qs.get("xmas")) return "carol";
+  if (mo === 12 && d >= 22 && (d < 27 || (d === 27 && h < 18))) return "carol";
+  if ((mo === 12 && (d > 27 || (d === 27 && h >= 18))) || (mo === 1 && d === 1)) return "auld";
+  return null;
+};
+let song = songNow();
+if (!song) return;
   b.hidden = false;
   const t = b.querySelector(".carol-t");
   // [note (MIDI number), length in beats]
@@ -1139,44 +1164,117 @@ const verse = [[67, 1], [76, 1], [74, 1], [72, 1], [67, 3], [67, .5], [67, .5], 
   [69, 1], [77, 1], [76, 1], [74, 1], [71, 4], [79, 1], [79, 1], [77, 1], [74, 1], [76, 4],
   [67, 1], [76, 1], [74, 1], [72, 1], [67, 4], [67, 1], [76, 1], [74, 1], [72, 1], [69, 3], [69, 1],
   [69, 1], [77, 1], [76, 1], [74, 1], [79, 1], [79, 1], [79, 1], [79, 1], [81, 1], [79, 1], [77, 1], [74, 1], [72, 4]];
-  const tune = [...verse, ...jingle, [0, 4]]; // verse, chorus twice, a short rest, then again
-  const BEAT = 0.36;
-  let ctx, master, timer, i = 0, next = 0, playing = false;
-  const bell = (midi, at, len) => {
-    const f = 440 * 2 ** ((midi - 69) / 12);
-    [[1, .2, 1.6], [2, .06, .6], [3.01, .025, .3], [.5, .05, 1]].forEach(([h, g, d]) => {
-      const o = ctx.createOscillator(), v = ctx.createGain(), end = at + Math.max(d, len * 1.2);
-      o.type = "sine";
-      o.frequency.value = f * h;
-      v.gain.setValueAtTime(0, at);
-      v.gain.linearRampToValueAtTime(g, at + .008);
-      v.gain.exponentialRampToValueAtTime(.0001, end);
-      o.connect(v).connect(master);
-      o.start(at);
-      o.stop(end + .05);
+// Auld Lang Syne (traditional; words by Robert Burns, 1788), verse then chorus, slow.
+const auldVerse = [[72, 1], [77, 1.5], [76, .5], [77, 1], [81, 1], [79, 1.5], [77, .5], [79, 1], [81, 1], [77, 1.5], [77, .5], [81, 1], [84, 1], [86, 3],
+  [86, 1], [84, 1.5], [81, .5], [81, 1], [77, 1], [79, 1.5], [77, .5], [79, 1], [81, 1], [77, 1.5], [74, .5], [74, 1], [72, 1], [77, 3]];
+const auldChorus = [[86, 1], [84, 1.5], [81, .5], [81, 1], [77, 1], [79, 1.5], [77, .5], [79, 1], [86, 1], [84, 1.5], [81, .5], [81, 1], [84, 1], [86, 3],
+  [89, 1], [84, 1.5], [81, .5], [81, 1], [77, 1], [79, 1.5], [77, .5], [79, 1], [81, 1], [77, 1.5], [74, .5], [74, 1], [72, 1], [77, 3]];
+  // Chords, one per bar (strummed under the melody). Jingle Bells in C; Auld Lang Syne in F with a one-beat pickup.
+  const CH = {
+    C: [48, 52, 55, 60, 64], F: [41, 48, 53, 57, 60], G: [43, 47, 50, 55, 59], G7: [43, 47, 50, 53, 59], D7: [50, 57, 60, 66],
+    Dm: [50, 57, 62, 65], Bb: [46, 53, 58, 62], C7: [48, 52, 58, 60, 64],
+  };
+  const SONGS = {
+    carol: { tune: [...verse, ...jingle, [0, 4]], beat: .36, pickup: 0, strum: [0, 2], label: "Play a carol", aria: "Christmas music",
+      chords: ["C", "C", "C", "F", "F", "G", "G7", "C", "C", "C", "C", "F", "F", "G", "G7", "C",
+        "C", "C", "C", "C", "F", "C", "D7", "G7", "C", "C", "C", "C", "F", "C", "G7", "C", ""] },
+    auld: { tune: [...auldVerse, ...auldChorus, [0, 4]], beat: .52, pickup: 1, strum: [0, 2], label: "Play Auld Lang Syne", aria: "Auld Lang Syne",
+      chords: ["F", "C7", "F", "Bb", "F", "C7", "Bb", "F", "F", "C7", "F", "Bb", "F", "C7", "Bb", "F", ""] },
+  };
+  // Each song becomes a list of events in beats: melody notes, plus a down-strum on beat 1 and a lighter
+  // up-strum on beat 3 of every bar.
+  for (const sg of Object.values(SONGS)) {
+    const ev = [];
+    let p = 0;
+    for (const [m, beats] of sg.tune) { if (m) ev.push({ at: p, midi: m - 12, len: beats, kind: "melody" }); p += beats; }
+    sg.total = p;
+    sg.chords.forEach((c, bar) => {
+      if (!c) return;
+      sg.strum.forEach((s, k) => { const at = sg.pickup + bar * 4 + s; if (at < p) ev.push({ at, chord: CH[c], up: k > 0, kind: "strum" }); });
     });
+    sg.events = ev.sort((a, z) => a.at - z.at);
+  }
+  let ctx, master, timer, i = 0, loopStart = 0, playing = false;
+  // An acoustic (nylon-string) guitar made in the browser: each string is a noise burst plucked part-way along
+  // its length, ringing in a tuned delay line that dulls a little each pass (Karplus-Strong). It then goes
+  // through a wooden-body tone and a small room. Each note is made once and reused.
+  const strings = {};
+  const pluckBuffer = (midi) => {
+    if (strings[midi]) return strings[midi];
+    const sr = ctx.sampleRate, f = 440 * 2 ** ((midi - 69) / 12), period = sr / f + .5; // the loop filter takes away half a sample
+    let n = Math.max(2, Math.floor(period)), frac = period - n;
+    if (frac < .15) { n -= 1; frac += 1; } // keep the all-pass well inside its stable range
+    const ap = (1 - frac) / (1 + frac); // all-pass for exact tuning
+    const len = Math.floor(sr * 3), buf = ctx.createBuffer(1, len, sr), out = buf.getChannelData(0), line = new Float32Array(n + 2);
+    const pick = Math.max(1, Math.round(n * .18)), noise = new Float32Array(n);
+    for (let k = 0; k < n; k++) noise[k] = Math.random() * 2 - 1;
+    for (let k = 0; k < n; k++) line[k] = .5 * (noise[k] + noise[(k + 1) % n]) - .5 * (noise[(k + pick) % n] + noise[(k + pick + 1) % n]) * .9;
+    const decay = Math.min(.9992, .9985 - Math.max(0, f - 110) / 900 * .004);
+    let w = 0, apIn = 0, apOut = 0;
+    for (let k = 0; k < len; k++) {
+      const a = line[w], z = line[(w + 1) % n];
+      out[k] = a;
+      const lp = decay * .5 * (a + z);
+      const y = ap * lp + apIn - ap * apOut;
+      apIn = lp; apOut = y;
+      line[w] = y;
+      w = (w + 1) % n;
+    }
+    return (strings[midi] = buf);
+  };
+  const pluck = (midi, at, vol, ring) => {
+    const src = ctx.createBufferSource(), v = ctx.createGain(), end = at + ring;
+    src.buffer = pluckBuffer(midi);
+    v.gain.setValueAtTime(vol, at);
+    v.gain.setTargetAtTime(0, end - .1, .06);
+    src.connect(v).connect(master);
+    src.start(at);
+    src.stop(end + .3);
+  };
+  const human = () => (Math.random() - .5) * .016; // a person's timing is never exact
+  const play = (e, at, beat) => {
+    if (e.kind === "melody") return pluck(e.midi, at + human(), .5 * (.85 + Math.random() * .3), Math.min(2.8, Math.max(.7, e.len * beat * 2)));
+    const notes = e.up ? e.chord.slice(-3).reverse() : e.chord, gap = e.up ? .012 : .018, vol = e.up ? .07 : .12;
+    notes.forEach((m, k) => pluck(m, at + human() / 2 + k * gap, vol * (.8 + Math.random() * .4), (e.up ? 1.2 : 2) * beat * 1.4));
   };
   const schedule = () => {
-    while (next < ctx.currentTime + .4) {
-      const [m, beats] = tune[i];
-      if (m) bell(m, next, beats * BEAT);
-      next += beats * BEAT;
-      i = (i + 1) % tune.length;
+    const sg = SONGS[song];
+    while (true) {
+      if (i >= sg.events.length) { i = 0; loopStart += sg.total * sg.beat; }
+      const e = sg.events[i], at = loopStart + e.at * sg.beat;
+      if (at > ctx.currentTime + .5) break;
+      if (at >= ctx.currentTime - .05) play(e, at, sg.beat);
+      i++;
     }
   };
   const ui = () => {
-    t.textContent = playing ? "Stop music" : "Play a carol";
+    t.textContent = playing ? "Stop music" : SONGS[song].label;
     b.setAttribute("aria-pressed", String(playing));
-    b.setAttribute("aria-label", playing ? "Stop the Christmas music" : "Play Christmas music");
+    b.setAttribute("aria-label", (playing ? "Stop " : "Play ") + SONGS[song].aria);
+  };
+  // Wooden body and a small room: warm low mids, softened highs, and a short reverb from generated noise.
+  const room = () => {
+    const sr = ctx.sampleRate, len = Math.floor(sr * 1.3), ir = ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.exp(-k / (sr * .22)) * (k < sr * .012 ? 1.6 : 1); }
+    return ir;
   };
   const start = () => {
     ctx = ctx || new AC();
     ctx.resume();
     master = ctx.createGain();
-    master.gain.value = .5;
-    master.connect(ctx.destination);
+    master.gain.value = .9;
+    const body = ctx.createBiquadFilter(), body2 = ctx.createBiquadFilter(), soft = ctx.createBiquadFilter(), dry = ctx.createGain(), wet = ctx.createGain(), verb = ctx.createConvolver();
+    body.type = "peaking"; body.frequency.value = 110; body.Q.value = 1.2; body.gain.value = 5;
+    body2.type = "peaking"; body2.frequency.value = 230; body2.Q.value = 1.4; body2.gain.value = 3;
+    soft.type = "lowpass"; soft.frequency.value = 3200; soft.Q.value = .5;
+    verb.buffer = room();
+    dry.gain.value = .85; wet.gain.value = .22;
+    master.connect(body).connect(body2).connect(soft);
+    soft.connect(dry).connect(ctx.destination);
+    soft.connect(verb).connect(wet).connect(ctx.destination);
+    master.out = [dry, wet];
     i = 0;
-    next = ctx.currentTime + .1;
+    loopStart = ctx.currentTime + .15;
     schedule();
     timer = setInterval(schedule, 100);
     playing = true;
@@ -1191,6 +1289,19 @@ const verse = [[67, 1], [76, 1], [74, 1], [72, 1], [67, 3], [67, .5], [67, .5], 
     ui();
   };
   b.addEventListener("click", () => (playing ? stop() : start()));
+  setInterval(() => {
+    const s = songNow();
+    if (s === song) return;
+    if (playing) stop();
+    const H = document.documentElement;
+    if (s === "auld" && H.dataset.xmas) { // the Christmas look ends with the carol, and the year's send-off begins
+      delete H.dataset.xmas;
+      if (!qs.get("season")) H.dataset.season = "winter"; // the decorated tree goes too
+      if (!H.dataset.greet) { H.dataset.greet = window.LAST_BITS; H.dataset.lastbits = "1"; document.querySelector(".greet").textContent = H.dataset.greet; }
+    }
+    song = s;
+    if (s) ui(); else b.hidden = true;
+  }, 30000);
   document.addEventListener("visibilitychange", () => { if (ctx && playing) (document.hidden ? ctx.suspend() : ctx.resume()); });
   ui();
 })();
